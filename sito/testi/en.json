@@ -35,13 +35,13 @@
   "come": {
     "titolo": "Behind the scenes",
     "citta": "The city",
-    "citta_t": "Coastline, streets, buildings and seabed come from public maps: OpenStreetMap, Overture Maps, EMODnet and INGV's TINITALY. On top is what the story adds: the domes, the tower, the raised railway, the dust.",
+    "citta_t": "Coastline, streets, buildings and seabed come from public maps: OpenStreetMap, Overture Maps, EMODnet, INGV's TINITALY and Puglia's regional technical map. On top is what the story adds: the domes, the tower, the raised railway, the dust.",
     "persone": "The characters",
-    "persone_t": "They start from drawings made with ChatGPT and models made with Meshy. They are then reduced to a few faces, and eyes, hands, seams and laces are rebuilt with scripts. The skeletons and some of the moves are by Quaternius.",
+    "persone_t": "The character sheets are drawn with ChatGPT. Almost all the models start from Meshy, then they are reduced to a few faces and rebuilt with scripts: eyes, hands, seams, laces. The base skeleton and animations are by Quaternius.",
     "luce": "Sky, rain and objects",
     "luce_t": "The code draws them as the game runs: the cloud, the puddles, the signs, the graves, the furniture in the garage. The letters in this page's headings are the game's own, too.",
     "suono": "Sound and music",
-    "suono_t": "Footsteps, rain, doors and engines are computed by the code, with no recordings. The music is made with Suno.",
+    "suono_t": "Footsteps, rain, doors and engines are computed by the code, with no recordings. The music is recorded with Suno.",
     "motore": "The engine",
     "motore_t": "It runs in the browser, with three.js, on a computer. The code is written with Claude. What happens, how it moves and how it looks is decided by Luigi Massari, who plays it and has it redone until it works."
   },
@@ -53,7 +53,7 @@
   "piede": {
     "autore": "The game is by <a href=\"https://luigimassari.com/en/\">Luigi Massari</a>, in Taranto. It is a personal project: it has no release date and is not for sale.",
     "finto": "SIDERA and the people in this story are invented.",
-    "fonti": "Map data: © OpenStreetMap and Overture Maps (ODbL), EMODnet, TINITALY by INGV (CC BY 4.0).",
+    "fonti": "Map data: © OpenStreetMap and Overture Maps (ODbL), EMODnet Bathymetry, TINITALY 1.1 by INGV (CC BY 4.0), Carta Tecnica Regionale della Puglia. Base skeleton and animations: Universal Base Characters and Universal Animation Library by Quaternius (CC0). three.js (MIT). Typefaces: Stardos Stencil, Caveat Brush, Gochi Hand and Archivo (SIL OFL).",
     "prima": "The first version, in 2D",
     "codice": "This page's code",
     "privacy": "Privacy",
