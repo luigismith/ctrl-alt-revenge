@@ -94,10 +94,10 @@ jobs:
         env:
           FILE_CONTENUTO: ${{ steps.quale.outputs.file }}
         run: |
-          # il video del reel di prova non sta in git: lo si fa qui, dalla cattura del cancello
+          # il video del reel di prova non sta in git: lo si fa qui, da una schermata del gioco
           if [ "$PROVA" = "1" ] && [ ! -f prove/media/prova.mp4 ]; then
             mkdir -p prove/media
-            ffmpeg -y -v error -loop 1 -i docs/media/cancello.jpg -vf "scale=2400:-2,crop=1920:1080:'(in_w-out_w)*t/8':0,fps=30,format=yuv420p" -t 8 -c:v libx264 prove/media/prova.mp4 || true
+            ffmpeg -y -v error -loop 1 -i docs/media/anteprima.jpg -vf "scale=2400:-2,crop=1920:1080:'(in_w-out_w)*t/8':0,fps=30,format=yuv420p" -t 8 -c:v libx264 prove/media/prova.mp4 || true
           fi
           python -I strumenti/genera_media.py --file "$FILE_CONTENUTO"
           python -I strumenti/genera_sito.py
@@ -158,7 +158,7 @@ jobs:
           python -I strumenti/genera_sito.py
           git add docs
           if ! git diff --cached --quiet; then
-            git commit -m "sito: Dal laboratorio aggiornato"
+            git commit -m "sito: uscite aggiornate"
             for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 5; done
           fi
       - uses: actions/upload-pages-artifact@v3

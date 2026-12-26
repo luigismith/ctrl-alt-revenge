@@ -1,338 +1,51 @@
 <!doctype html>
+<!-- Il modello della pagina: strumenti/genera_sito.py lo riempie con sito/testi/it.json e en.json, e scrive docs/index.html e docs/en/index.html.
+     I titoli dipinti (sito/scritte/*.svg) sono fatti con le lettere del gioco. Se cambia un titolo va rifatta anche la scritta. -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ctrl-Alt-Revenge · Taranto, 2087</title>
-<meta name="description" content="Taranto, 2087, Giovedì Santo. Un platform d&#x27;azione in 2,5D con personaggi che sembrano pupazzi da stop motion e una città di cartone, dove l&#x27;aria e le braccia si pagano a rate. In sviluppo, progetto personale.">
-<meta property="og:title" content="Ctrl-Alt-Revenge">
-<meta property="og:description" content="Taranto, 2087. È Giovedì Santo, e sono venuti a pignorargli il braccio.">
-<meta property="og:image" content="https://luigismith.github.io/ctrl-alt-revenge/media/cancello.jpg">
-<meta property="og:image:alt" content="GIG, un pupazzo con la barba bianca e la camicia gialla, cammina lungo il muro del cimitero coperto di manifesti strappati.">
-<meta property="og:locale" content="it_IT">
+<title>CTRL+ALT REVENGE, dietro le quinte del gioco</title>
+<meta name="description" content="Come nasce CTRL+ALT REVENGE, un gioco d&#x27;azione in terza persona ambientato a Taranto nel 2087: le immagini, la mappa, i personaggi, i suoni.">
+<meta name="theme-color" content="#5d4a3f">
 <link rel="canonical" href="https://luigismith.github.io/ctrl-alt-revenge/">
-<link rel="alternate" hreflang="it" href="https://luigismith.github.io/ctrl-alt-revenge/">
-<link rel="alternate" hreflang="en" href="https://luigismith.github.io/ctrl-alt-revenge/en/">
-<link rel="preload" href="font/Bungee-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="it" href="https://luigismith.github.io/ctrl-alt-revenge/"><link rel="alternate" hreflang="en" href="https://luigismith.github.io/ctrl-alt-revenge/en/"><link rel="alternate" hreflang="x-default" href="https://luigismith.github.io/ctrl-alt-revenge/">
+<meta property="og:type" content="website"><meta property="og:title" content="CTRL+ALT REVENGE, dietro le quinte del gioco"><meta property="og:description" content="Come nasce CTRL+ALT REVENGE, un gioco d&#x27;azione in terza persona ambientato a Taranto nel 2087: le immagini, la mappa, i personaggi, i suoni."><meta property="og:url" content="https://luigismith.github.io/ctrl-alt-revenge/"><meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://luigismith.github.io/ctrl-alt-revenge/media/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Un muro di Taranto con la scritta REVENGE in blu. Una macchinetta bianca la sta coprendo."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-
-<header class="testata">
-  <div class="testata__dentro">
-    <a class="marchio-mini" href="./" aria-label="Ctrl-Alt-Revenge, inizio">
-      <span class="tasto tasto--mini">Ctrl</span><span class="tasto tasto--mini">Alt</span><span class="spray-mini">Revenge</span>
-    </a>
-    <nav class="menu" aria-label="Sezioni del sito">
-      <ul>
-        <li><a href="#gioco">Il gioco</a></li>
-        <li><a href="#galleria">Immagini</a></li>
-        <li><a href="#mondo">Il mondo</a></li>
-        <li><a href="#gig">GIG</a></li>
-        <li><a href="#laboratorio">Dal laboratorio</a></li>
-        <li><a href="#come">Come è fatto</a></li>
-      </ul>
-    </nav>
-    <a class="lingua" href="en/" hreflang="en" lang="en">EN</a>
-  </div>
+<header class="eroe">
+  <img class="muro" src="media/muro.webp" srcset="media/muro-900.webp 900w, media/muro.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Un muro dei Tamburi con la scritta REVENGE dipinta in blu. Una macchinetta con un rullo la sta coprendo di bianco, e ha già cancellato le prime lettere." fetchpriority="high">
+  <a class="lingua" href="en/" lang="en" hreflang="en">English</a>
+  <div class="testo"><h1><span class="solo-voce">CTRL+ALT REVENGE</span><img src="insegna-carta.svg" alt="" width="900" height="126"></h1><p>Un gioco d'azione in terza persona, ambientato a Taranto nel 2087. Qui si vede come viene costruito.</p><p><a class="tasto" href="https://luigimassari.com/ctrl-alt-revenge/">Vai al sito del gioco</a></p><p class="nota">La storia, il filmato e la richiesta per provarlo stanno lì.</p></div>
 </header>
-
 <main id="contenuto">
-
-<section class="eroe" aria-labelledby="titolo">
-  <div class="eroe__dentro">
-    <h1 id="titolo" class="marchio" aria-label="Ctrl-Alt-Revenge">
-      <span class="tasto" aria-hidden="true">Ctrl</span>
-      <span class="tasto tasto--due" aria-hidden="true">Alt</span>
-      <span class="spray" aria-hidden="true">Revenge</span>
-    </h1>
-    <p class="motto"><span>Taranto, 2087. Giovedì Santo.</span> <span>I perdoni escono dal Carmine, scalzi.</span> <span>Al cimitero, due Esattori vengono a pignorare un braccio.</span></p>
-
-    <figure class="teatrino">
-      <div class="teatrino__boccascena">
-        <picture>
-          <source srcset="media/cancello.webp" type="image/webp">
-          <img src="media/cancello.jpg" width="1920" height="1080" alt="GIG, un pupazzo con la barba bianca e la camicia gialla, cammina lungo il muro di tufo del cimitero, coperto di manifesti strappati, accanto a un cancello di ferro.">
-        </picture>
-      </div>
-      <div class="strati" aria-hidden="true"></div>
-      <figcaption class="nastro-scritta">Il cancello laterale del cimitero, sul set del prologo. Cattura dal gioco, novembre 2026.</figcaption>
-    </figure>
-
-    <div class="etichette">
-      <p class="cartellino">Platform d'azione in 2,5D</p>
-      <p class="cartellino cartellino--giallo">In sviluppo</p>
-      <p class="cartellino cartellino--carta">Instagram e YouTube: in arrivo</p>
-    </div>
+<section class="immagini">
+  <h2><span class="solo-voce">Dentro il gioco</span><span class="scritta"><svg class="dipinta" viewBox="-4 -108 378 114" style="--w:3.78;--h:1.14" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M-0.6 0.2L14.8 0.3L30.3 0L45.9 0.8L55.9 -9.7L55.5 -25.5L55.5 -41.4L56.7 -57.2L57.2 -73L57.8 -88.7L46 -98.6L30.9 -99.7L15.8 -98.7L0.9 -99.4L1.3 -82.8L-0.7 -66.2L-1 -49.6L-1 -32.9L-0.1 -16.3ZM20.6 -19.2L28.5 -17.6L33.3 -24.6L34.4 -41.9L34.8 -59.2L36.5 -76.6L29.5 -79.6L22.2 -80L22.1 -64.7L21.1 -49.4L20.8 -34Z"/><path d="M63.3 -10.2L74.1 -0.4L88 -0.8L101.9 -0.9L116.2 0L116.2 -19.3L100.2 -19.6L84.5 -19.8L86.1 -42.3L107.6 -42.3L110.3 -62.5L86 -62.5L87.2 -81.6L102.4 -80.6L117.9 -81.1L116.2 -100.5L102.7 -101.3L89.1 -101.1L75.7 -100.2L66 -91.8L65.1 -75.5L63.9 -59.2L64.8 -42.9L64.9 -26.6Z"/><path d="M122.7 0.7L144.5 -0.8L145.3 -18.8L144.8 -36.7L143.2 -54.7L148.5 -41.2L152.2 -27.2L157.8 -13.9L161.9 0.3L181.9 0.2L182.1 -16.8L181.9 -33.8L181.5 -50.7L182.8 -67.7L181.7 -84.6L182 -101.6L159.2 -99.4L159.5 -80.7L160.4 -62.1L161 -43.6L157.4 -58.1L152.2 -72L147.5 -86.2L143.9 -100.8L122.4 -99.7L121.6 -82.9L121.2 -66.1L123.2 -49.3L122.7 -32.5L122.6 -15.7Z"/><path d="M205.2 -0.3L226.5 1L225.9 -15.3L225.7 -31.7L225.8 -48.1L226.6 -64.5L226.8 -80.3L241.4 -81.3L242.5 -98.9L224.4 -98.1L206.3 -99.4L188.6 -99L188 -80L205.7 -79.3L206.2 -63.4L206 -47.5L205.3 -31.6L204.2 -15.7Z"/><path d="M249.8 -1.4L272.6 -0.4L271.3 -13.9L271.6 -27.4L270.7 -40.6L271.5 -40.3L274.3 -27.1L278.5 -14.1L280.9 -0.5L294 -0.3L307.2 -0.4L301.6 -13.5L297.3 -27L292.6 -40.9L300.2 -40.4L307.6 -51.3L306.3 -70.7L306.1 -90.1L297.1 -102.2L281.5 -103L266 -102.6L250 -101.8L251.3 -85.1L249.8 -68.3L250.5 -51.6L249.4 -34.8L249.8 -18.1ZM272 -61.2L279 -60.4L285.5 -66.4L286.4 -76.6L280.3 -82.3L272.6 -81.7Z"/><path d="M313.8 -10.4L323.2 -1.1L341 -0.7L359.2 0.1L370 -11.8L370.5 -27.8L370.6 -43.7L371.6 -59.7L370.3 -75.7L371.1 -91.3L359.6 -101.5L341.9 -102.4L324.3 -101.8L314.5 -90.3L314.7 -74.3L313.8 -58.2L314.4 -42.2L313.6 -26.1ZM334.6 -23.5L342.2 -18L342.2 -19L348.6 -23.9L349.6 -41.6L349.9 -59.2L349.3 -77.2L344.4 -81.6L341.5 -82.2L336.3 -76.1L336.9 -58.6L334.6 -41.3Z"/></svg><svg class="dipinta" viewBox="-4 -108 93 114" style="--w:0.93;--h:1.14" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M-0.2 -0.7L21.2 0.3L22.4 -16.5L22 -33.3L22.6 -50.1L21.6 -66.9L21.7 -83.7L22.6 -100.5L1 -99.8L0.7 -83.3L1.2 -66.8L0.4 -50.3L-0.1 -33.7L0.9 -17.2Z"/><path d="M27.7 -10.1L38.7 -0.5L53.9 -1.6L69.1 -0.4L84 -1.2L85 -19.2L68.1 -18.6L51.4 -19.7L50.3 -35.9L50 -52.1L51 -68.3L49.5 -84.5L49.7 -100.5L26.5 -100.9L25.6 -85.8L27.5 -70.8L26.4 -55.7L26.7 -40.6L27.5 -25.5Z"/></svg><svg class="dipinta" viewBox="-4 -108 286 114" style="--w:2.86;--h:1.14" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M0 -9.9L9.5 0.3L28.6 -0.2L47.9 -0.3L59 -9.3L58 -26.3L57.9 -43.2L57.7 -60.4L43 -59L28.4 -59.2L29.2 -42L35.5 -43.5L35.9 -23.7L31.5 -17.6L26.8 -17.4L21.7 -23.7L22.1 -41.2L20.1 -58.7L20.7 -76.2L28 -82.5L31.2 -81.5L35.7 -75.4L36.1 -69.7L58.4 -69.5L57.9 -91L48.1 -100.8L29 -100.8L9.7 -100.8L1.6 -90.6L1.3 -74.4L1 -58.2L0.8 -42.1L-0.2 -25.9Z"/><path d="M65.5 1.8L86.7 1.6L87.1 -15.4L86 -32.3L87.1 -49.2L87.1 -66.2L86.8 -83.1L86 -100.2L65.6 -100.2L65.3 -83.3L66.3 -66.4L66.2 -49.5L64.9 -32.5L65.7 -15.6Z"/><path d="M93.7 -8.3L104.5 0.5L121.8 1.8L138.7 1.5L148.6 -8.7L148.4 -24.9L148.6 -41.2L149.5 -57.5L149.9 -73.7L149.3 -89.8L138.5 -100.9L120.5 -99.5L102 -100.1L93.8 -88.2L94.7 -72.2L94.6 -56.1L94.9 -40.1L94.6 -24.1ZM114.7 -21.6L120 -17.8L123.9 -18L128.1 -22.7L127.5 -40.1L126.9 -57.6L127.2 -75L123 -80.3L120.2 -79.5L115.1 -74.8L115.7 -57.1L114.7 -39.5Z"/><path d="M156.6 -8.3L168.7 2.6L186.1 1.5L203.4 1.3L213.6 -7.3L214.3 -28.6L192.8 -29.1L192 -21.2L187.2 -15.8L185.2 -15.5L180.3 -22.5L179.4 -39.7L178.2 -56.9L179 -74L185.6 -79.5L187.1 -79.3L192.9 -74.5L193.4 -66.7L214.7 -67.8L214.4 -88.1L204.8 -98.3L186.7 -99.4L168.7 -98.8L157.9 -89.1L157.8 -72.9L157.5 -56.8L156.9 -40.7L156 -24.5Z"/><path d="M221.2 -10.5L230.4 -0.5L249 0.1L267.8 0.6L278 -10.2L278.7 -26.2L279.5 -42.1L279.1 -58.1L280.3 -74L279.9 -89.9L269.3 -100L250.7 -100L232.3 -100.7L222.8 -90.8L223.6 -74.7L221.8 -58.7L222.1 -42.6L220.5 -26.6ZM243.1 -24.3L247.8 -20.3L251.6 -19.8L256.7 -24.7L256.7 -42L257.3 -59.2L256.9 -76.2L251.4 -81.6L249.6 -82.6L244.4 -77.4L242.9 -59.6L242.3 -41.9Z"/></svg></span></h2><p class="intro">Sono schermate prese mentre il gioco va. Non c'è niente di dipinto sopra.</p>
+  <div class="foto">
+    <figure class="tutta"><img src="media/viale.webp" srcset="media/viale-900.webp 900w, media/viale.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="GIG di spalle nel viale del cimitero, fra cipressi e alberi di metallo a dischi bianchi, sotto un cielo rosso."><figcaption>Il viale del cimitero di San Brunone, dove si comincia a camminare. Accanto ai cipressi ci sono i loro sostituti in metallo.</figcaption></figure>
+    <figure class=""><img src="media/cupole.webp" srcset="media/cupole-900.webp 900w, media/cupole.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="Una distesa di palazzi bassi e, in fondo, tre grandi capannoni bianchi e una cupola, con una ferrovia sopraelevata."><figcaption>I Tamburi e le cupole di SIDERA. I palazzi stanno dove stanno quelli veri.</figcaption></figure>
+    <figure class=""><img src="media/porto.webp" srcset="media/porto-900.webp 900w, media/porto.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="Gru nere sul porto e una torre bianca con la scritta SIDERA, che entra in una nube rossa."><figcaption>Il porto. La torre sparisce dentro la nube.</figcaption></figure>
+    <figure class="tutta"><img src="media/tetti.webp" srcset="media/tetti-900.webp 900w, media/tetti.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="GIG corre su un tetto bagnato. Su un muro due teli rossi: «La qualità dell&#x27;aria è ottima» e «Si consiglia di tenere chiuse le finestre»."><figcaption>I tetti sotto la pioggia, nel primo capitolo.</figcaption></figure>
+    <figure class=""><img src="media/presa.webp" srcset="media/presa-900.webp 900w, media/presa.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="GIG tiene il braccio di un Esattore, da cui esce un cerchio di luce azzurra, fra due cisterne."><figcaption>La presa: GIG ferma un braccio a noleggio.</figcaption></figure>
+    <figure class=""><img src="media/moto.webp" srcset="media/moto-900.webp 900w, media/moto.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="GIG in moto, piegato in curva, con un cavo teso dal braccio di metallo."><figcaption>La corsa in moto, di notte, agganciati a un palo.</figcaption></figure>
   </div>
 </section>
-
-<section id="gioco" class="sezione sezione--cartone" aria-labelledby="t-gioco">
-  <div class="dentro">
-    <h2 id="t-gioco" class="insegna">Il gioco</h2>
-    <p class="attacco">Si corre, si salta due volte, si scavalca una città di cartone. La camera segue GIG di lato come un operatore sul set: stringe quando arrivano gli Esattori, si alza quando si apre la vista, gira con la strada.</p>
-
-    <div class="gioco">
-      <figure class="tv">
-        <div class="tv__cassa">
-          <div class="tv__schermo">
-            <picture>
-              <source srcset="media/cimitero-gioco.webp" type="image/webp">
-              <img src="media/cimitero-gioco.jpg" width="1600" height="750" loading="lazy" alt="Il cimitero visto di lato, dal gioco: GIG corre sul selciato rosso di polvere, davanti a una fila di lapidi e croci, con le cappelle sullo sfondo.">
-            </picture>
-          </div>
-          <div class="tv__manopole" aria-hidden="true"><i></i><i></i></div>
-        </div>
-        <figcaption>Il cimitero, dal gioco. GIG si muove a scatti, 15 pose al secondo, come un pupazzo.</figcaption>
-      </figure>
-
-      <ol class="ingredienti">
-        <li class="pezzo pezzo--a">
-          <span class="numero">1</span>
-          <h3>Saltare</h3>
-          <p>Tombe, tetti, ponteggi, purificatori d'aria. Tutto quello che regge un uomo di cinquant'anni è una piattaforma.</p>
-        </li>
-        <li class="pezzo pezzo--b">
-          <span class="numero">2</span>
-          <h3>Disarmare</h3>
-          <p>Gli Esattori sono gente dei quartieri, presa a giornata, con un braccio a noleggio. Non si abbattono: gli si stacca il guinzaglio.</p>
-        </li>
-        <li class="pezzo pezzo--c">
-          <span class="numero">3</span>
-          <h3>Sbloccare</h3>
-          <p>Il braccio cyber apre quello che SIDERA ha chiuso. Ogni sua funzione era a pagamento: GIG se le riprende, una alla volta.</p>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section id="galleria" class="sezione sezione--carta" aria-labelledby="t-galleria">
-  <div class="dentro">
-    <h2 id="t-galleria" class="insegna">Immagini di gioco</h2>
-    <ul class="galleria">
-      <li class="scatto"><a href="media/galleria/01_platform_galleria_appiglio.jpg"><img src="media/galleria/01_platform_galleria_appiglio-800.webp" width="800" height="450" loading="lazy" alt="GIG appeso a un appiglio nella galleria del cimitero."></a></li>
-      <li class="scatto"><a href="media/galleria/02_platform_acqua_elettrica.jpg"><img src="media/galleria/02_platform_acqua_elettrica-800.webp" width="800" height="450" loading="lazy" alt="GIG salta una pozza di acqua elettrica in un cantiere."></a></li>
-      <li class="scatto"><a href="media/galleria/03_platform_tetti_doppio_salto.jpg"><img src="media/galleria/03_platform_tetti_doppio_salto-800.webp" width="800" height="450" loading="lazy" alt="GIG fa il doppio salto sui tetti, di notte sotto la pioggia."></a></li>
-      <li class="scatto"><a href="media/galleria/04_fuga_vicolo_rider.jpg"><img src="media/galleria/04_fuga_vicolo_rider-800.webp" width="800" height="450" loading="lazy" alt="GIG fugge in un vicolo, inseguito da un rider in monopattino."></a></li>
-      <li class="scatto"><a href="media/galleria/05_fuga_droni_trincea.jpg"><img src="media/galleria/05_fuga_droni_trincea-800.webp" width="800" height="450" loading="lazy" alt="GIG scivola nel cortile del forno, sotto i droni."></a></li>
-      <li class="scatto"><a href="media/galleria/06_arena_cancello_rider.jpg"><img src="media/galleria/06_arena_cancello_rider-800.webp" width="800" height="450" loading="lazy" alt="Lo scontro con un rider davanti al cancello del cimitero."></a></li>
-      <li class="scatto"><a href="media/galleria/07_arena_bruto_esattore.jpg"><img src="media/galleria/07_arena_bruto_esattore-800.webp" width="800" height="450" loading="lazy" alt="GIG para con il braccio cyber il colpo di un bruto."></a></li>
-      <li class="scatto"><a href="media/galleria/08_hacking_braccio.jpg"><img src="media/galleria/08_hacking_braccio-800.webp" width="800" height="450" loading="lazy" alt="Il braccio cyber di GIG collegato a una serratura."></a></li>
-      <li class="scatto"><a href="media/galleria/09_filmato_murale_catena.jpg"><img src="media/galleria/09_filmato_murale_catena-800.webp" width="800" height="450" loading="lazy" alt="Da un filmato: il murale della catena sul muro del cimitero."></a></li>
-      <li class="scatto"><a href="media/galleria/10_filmato_pignoramento.jpg"><img src="media/galleria/10_filmato_pignoramento-800.webp" width="800" height="450" loading="lazy" alt="Da un filmato: il messo con il tablet davanti al cancello."></a></li>
-      <li class="scatto"><a href="media/galleria/12_panorama_ponte_girevole.jpg"><img src="media/galleria/12_panorama_ponte_girevole-800.webp" width="800" height="450" loading="lazy" alt="Il Ponte Girevole, il Castello Aragonese e la Città Vecchia di Taranto."></a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="mondo" class="sezione sezione--nube" aria-labelledby="t-mondo">
-  <div class="dentro mondo">
-    <div class="mondo__testo">
-      <h2 id="t-mondo" class="insegna insegna--chiara">Sotto la nube rossa</h2>
-      <p>A San Brunone le lapidi bianche non restano bianche: chi è dei Tamburi lo sa da sempre. Nel 2087 la fabbrica è spenta da più di sessant'anni, chiusa sotto cupole bianche. La nube rossa è rimasta. SIDERA la chiama «vapore di bonifica».</p>
-      <p>Per generazioni a Taranto si è dovuto scegliere fra il lavoro e la salute. SIDERA ha trovato la soluzione: li affitta tutti e due. L'aria si chiama ARIA+. Il braccio di chi si è fatto male al lavoro si chiama MANODOPERA. Chi salta una rata se lo vede spegnere a distanza. Poi arrivano gli Esattori.</p>
-      <p class="mondo__chiusa">Nel 2087 a Taranto è cambiato quasi tutto. I riti della Settimana Santa no. E qualcuno scrive ancora sui muri.</p>
-    </div>
-
-    <div class="mondo__bacheca">
-      <aside class="manifesto" aria-label="Una pubblicità di SIDERA, nel mondo del gioco">
-        <p class="manifesto__marchio">ARIA<span>+</span></p>
-        <p class="manifesto__slogan">L'aria che meriti.</p>
-        <p class="manifesto__piccolo">La bonifica di Taranto. In abbonamento.</p>
-        <p class="manifesto__nota">Pubblicità inventata, come SIDERA.</p>
-      </aside>
-      <figure class="polaroid polaroid--storta">
-        <picture>
-          <source srcset="media/torretta-scritta.webp" type="image/webp">
-          <img src="media/torretta-scritta.jpg" width="1280" height="720" loading="lazy" alt="Una torretta ARIA+ di plastica bianca e verde menta, liscia. Qualcuno ci ha scritto sopra a spray nero, con uno stencil: CHI RESPIRA PAGA. Accanto c&#x27;è GIG, di spalle.">
-        </picture>
-        <figcaption>Una torretta ARIA+, in laboratorio. La scritta non è di SIDERA.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="gig" class="sezione sezione--carta" aria-labelledby="t-gig">
-  <div class="dentro gig">
-    <figure class="polaroid polaroid--grande" data-modello="modelli/gig.glb" data-script="vendor/model-viewer-4.3.1.min.js" data-alt="Il modello 3D di GIG, il pupazzo del gioco: lo si può girare e ingrandire.">
-      <div class="cornice-3d">
-        <picture>
-          <source srcset="media/cancello-vicino.webp" type="image/webp">
-          <img src="media/cancello-vicino.jpg" width="1600" height="900" loading="lazy" alt="GIG da vicino, di profilo, davanti a un muro di tufo coperto di manifesti: un occhio, una mano, un sole, un&#x27;onda.">
-        </picture>
-      </div>
-      <span class="timbro" aria-hidden="true">Abbonamento scaduto</span>
-      <figcaption class="didascalia-3d" hidden>Una versione alleggerita del modello del gioco: GIG in 3D, fatto con Meshy partendo da immagini nostre. Trascina per girarlo, pizzica per ingrandire.</figcaption>
-    </figure>
-    <div class="gig__testo">
-      <h2 id="t-gig" class="insegna">GIG</h2>
-      <p class="gig__nome">Cataldo Gigante, 50 anni, dei Tamburi.</p>
-      <p>Il braccio sinistro gliel'ha preso un nastro della Linea. Quello nuovo se l'è costruito da solo, nel garage di sua madre, e poi l'ha costruito per mezza città. Quando è morto Mimmo, l'amico d'infanzia, ha fatto troppe domande: in una settimana SIDERA gli ha tolto il lavoro, la casa e il nome sui brevetti. E gli ha spento il braccio.</p>
-      <p>Burbero, ironico e testardo. Aggiusta tutto, tranne la sua vita.</p>
-      <p class="nota-mano">Da solo non ci arriva. Gli altri li incontrerete strada facendo.</p>
-    </div>
-  </div>
-  <div class="dentro stampa" id="stampala" data-stl="modelli/gig-statuetta.stl" data-glb="modelli/gig-statuetta.glb" data-script="vendor/model-viewer-4.3.1.min.js" data-alt="Anteprima 3D della statuetta di GIG: la si può girare e ingrandire." hidden>
-    <div class="stampa__anteprima">
-      <div class="cornice-stampa"></div>
-      <p class="didascalia-3d">Anteprima della statuetta. Trascina per girarla.</p>
-    </div>
-    <div class="stampa__testo">
-      <h3 class="sottotitolo">Stampala</h3>
-      <p>GIG da tenere sul tavolo: una statuetta pensata per la stampa 3D, con i file pronti da scaricare. Se hai una stampante, è tua.</p>
-      <p class="stampa__bottoni">
-        <a class="bottone" href="modelli/gig-statuetta.stl" download>Scarica STL</a>
-        <a class="bottone" href="modelli/gig-statuetta.3mf" download>Scarica 3MF</a>
-      </p>
-      <p class="demo__nota">STL va bene per quasi tutti i programmi di stampa; 3MF è lo stesso modello, con le misure in millimetri già dentro.</p>
-      <p class="demo__nota">Licenza <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.it" rel="license noopener">CC BY-NC 4.0</a>: puoi stamparla, regalarla e condividerla citando Ctrl-Alt-Revenge, ma non venderla.</p>
-    </div>
-  </div>
-</section>
-
-<section id="laboratorio" class="sezione sezione--cartone" aria-labelledby="t-lab">
-  <div class="dentro">
-    <h2 id="t-lab" class="insegna">Dal laboratorio</h2>
-    <p class="attacco">Qui arrivano i post di Instagram e gli Shorts di YouTube, uno per uno, con il loro link.</p>
-    <div class="scatola-vuota">
-      <p class="scatola-vuota__scritta">Ancora niente: il set è in costruzione.</p>
-      <ul class="bacheca-vuota" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
-    </div>
-  </div>
-</section>
-
-<section id="come" class="sezione sezione--quaderno" aria-labelledby="t-come">
-  <div class="dentro">
-    <div class="foglio">
-      <h2 id="t-come" class="insegna insegna--piccola">Come è fatto, davvero</h2>
-      <ul class="onesta">
-        <li><strong>È un videogioco, fatto in Unreal Engine 5.</strong> Non è stop motion girato a mano: i personaggi sono modelli 3D che imitano i pupazzi, e si muovono a scatti come loro.</li>
-        <li><strong>Il set imita un diorama</strong> di cartone, plastilina e materiali di recupero, come se Taranto l'avesse costruita un ragazzino con le mani giovani ma esperte. Quello che è della gente è fatto a mano. Le cose di SIDERA sono di plastica stampata: lisce, senza un'impronta.</li>
-        <li><strong>Alcuni strumenti sono di intelligenza artificiale:</strong> immagini di riferimento e superfici dipinte con ChatGPT, modelli 3D con Meshy, voci con HeyGen, musica con Suno.</li>
-        <li><strong>È un progetto personale.</strong> Non è in vendita e non ha una data di uscita.</li>
-      </ul>
-    </div>
-  </div>
+<section class="come">
+  <h2><span class="solo-voce">Come nasce</span><span class="scritta"><svg class="dipinta" viewBox="-4 -108 267 114" style="--w:2.67;--h:1.14" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M-0.1 -10.1L10.3 -0.2L28.5 0.5L46.9 -0.2L54.5 -10.2L56.2 -30.1L34.3 -31L34.3 -24.5L29.4 -17.8L26.5 -18.3L21.2 -23.8L21.8 -41L21.9 -58.1L21.4 -75.5L27.1 -82.1L28.9 -82.6L35.3 -76.8L34 -70.6L55.5 -69.1L56.3 -91L45.5 -99.4L28 -99.7L10.6 -99.7L-0.3 -90.3L-0.6 -74.3L-0.5 -58.3L0.5 -42.2L-0.2 -26.2Z"/><path d="M64.2 -7.3L74.3 1.5L91.8 1.6L108.9 2.9L118.9 -8.7L118.6 -24.6L119.4 -40.4L119.8 -56.2L120.8 -72.1L120.1 -87.6L109.9 -98.4L92.4 -98.3L75.1 -97.2L65.2 -87.3L65.6 -71.3L63.8 -55.4L64.5 -39.4L64.4 -23.5ZM85.3 -22.7L91.8 -16.5L92.8 -16.1L96.7 -22.7L97.9 -40L97.1 -57.4L98.5 -74.6L92.9 -79.9L90.5 -80.8L85 -73.3L85 -56.4L85.4 -39.4Z"/><path d="M127.3 -2L147.9 -0.9L148.8 -24.3L155 -1.4L171.2 -1.9L177.4 -22.6L176.7 -1.1L197.1 -1.3L198.2 -17.8L198.6 -34.2L197.9 -50.7L198.8 -67.2L199.3 -83.7L199.9 -100.6L177.6 -99.8L174.3 -86.1L171.3 -72.3L166.8 -59L164.3 -45.1L160.6 -58.8L156.8 -72.6L153.8 -86.5L150.2 -99.7L128.5 -101.9L129.1 -85.2L128.6 -68.5L128.9 -51.9L128.8 -35.2L127 -18.6Z"/><path d="M207.4 -11.4L216.4 -0.2L230.4 0.1L244.4 0.7L258.9 -0.1L257.3 -19.1L242.6 -19.6L228.1 -19.7L228.1 -41.9L249.6 -43.2L252 -61.1L228.8 -61L228.1 -81.4L242.6 -81L256.7 -81.1L258.5 -99.7L244.4 -100.2L230.4 -100.6L216.4 -99.3L206.1 -89.6L206.9 -73.9L206.2 -58.2L206.5 -42.5L207.9 -26.8Z"/></svg><svg class="dipinta" viewBox="-4 -108 320 114" style="--w:3.2;--h:1.14" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="M-0.1 0.4L21.4 0.6L20.7 -13.4L21 -27.4L21.4 -41.5L21.4 -55.7L24.3 -41L28.8 -26.8L34.2 -12.8L38.2 1L60.7 -0.5L59.1 -16.9L59.3 -33.2L59.5 -49.5L59.5 -65.9L60.4 -82.2L59.2 -98.1L38.5 -98.5L38.7 -80.1L37.1 -61.7L37 -43.3L34.2 -57.9L29.6 -72.1L26.3 -86.6L21.5 -100.5L-0.5 -100.1L0.3 -83.3L-0.9 -66.6L0.1 -49.8L0.4 -33.1L-0.4 -16.3Z"/><path d="M66.3 1.5L88.2 0.7L89.1 -11.7L88.9 -23.9L102.5 -22.4L102 1.4L123.9 2.9L124.4 -12.1L123.3 -27.2L124.5 -42.2L125.5 -57.3L125.8 -72.3L125.2 -87.2L114.3 -98.9L96.1 -98.1L77.7 -99L68.8 -88.7L68.2 -73.8L67.6 -58.8L68.2 -43.8L67.2 -28.9L66.6 -14ZM88.2 -41.8L103.9 -40.4L104.4 -57.5L103.3 -74.5L98.9 -79L94.2 -78.7L89.2 -73L88.2 -57.3Z"/><path d="M132.1 -10L141 0.8L159.5 1.8L178 0.9L188.4 -10.3L188 -23.8L188.6 -37.2L188.3 -50.8L178.8 -61.3L160.1 -60.3L153.4 -65.9L155.2 -76.4L159.9 -80.1L161.1 -81.2L167 -77.6L167.3 -70.6L189.7 -71.4L189.1 -90.8L178.5 -99.8L161.2 -100.3L144.2 -100.4L133.4 -89.1L132.5 -70.9L131.8 -52.4L143.3 -42.7L161.2 -42.6L166.4 -35.7L166.4 -23.3L162.1 -18.2L158 -16.8L154.1 -23.7L154.5 -27.6L133.2 -28Z"/><path d="M195.7 -9.1L204.8 2.8L223.6 3L242.3 2.3L253.4 -8L250.9 -26.8L230.9 -28.7L230.9 -22.2L223.5 -15.9L222.5 -16.4L216.6 -23L216.8 -40.2L218.6 -57.3L218.2 -74.4L225.2 -80.6L225.2 -79.1L230.9 -74L231.9 -68.5L252.2 -68L253.6 -88.2L242.1 -96.4L224.8 -97L207.6 -97.3L197.2 -89.3L198.1 -73.2L195.8 -57.3L196.5 -41.3L195.7 -25.3Z"/><path d="M260 -12.3L269 -1.9L283.3 -1.6L297.5 -1.2L312.1 -1.4L311.2 -21.6L296.1 -20.6L281.2 -21.4L280.1 -44.2L304.1 -45.8L303.9 -63.1L291.3 -63.2L278.9 -64L279.7 -83.4L294.9 -83.1L310.6 -83.9L310.8 -102.7L296.4 -102.7L282 -102.3L267.7 -102.2L256.8 -90.4L258.5 -74.8L257.8 -59L258.4 -43.4L258.6 -27.7Z"/></svg></span></h2>
+  <dl>
+    <div><dt>La città</dt><dd>Costa, strade, palazzi e fondali vengono da mappe pubbliche: OpenStreetMap, Overture Maps, EMODnet e TINITALY dell'INGV. Sopra c'è quello che la storia aggiunge: le cupole, la torre, la ferrovia sospesa, la polvere.</dd></div>
+    <div><dt>I personaggi</dt><dd>Partono da disegni fatti con ChatGPT e da modelli fatti con Meshy. Poi vengono ridotti a poche facce, e occhi, mani, cuciture e lacci si rifanno con degli script. Le ossa e una parte delle mosse sono di Quaternius.</dd></div>
+    <div><dt>Cielo, pioggia e oggetti</dt><dd>Li disegna il codice mentre il gioco va: la nube, le pozzanghere, le insegne, le tombe, i mobili del garage. Anche le lettere dei titoli di questa pagina sono quelle del gioco.</dd></div>
+    <div><dt>Suoni e musica</dt><dd>Passi, pioggia, porte e motori li calcola il codice, senza registrazioni. La musica è fatta con Suno.</dd></div>
+    <div><dt>Il motore</dt><dd>Gira nel browser, con three.js, su un computer. Il codice è scritto con Claude. Che cosa succede, come si muove e che aspetto ha lo decide Luigi Massari, che lo prova e lo fa rifare finché non va.</dd></div>
+  </dl>
 </section>
 
 </main>
-
-<footer class="piede">
-  <div class="piede__onda" aria-hidden="true"></div>
-  <div class="dentro piede__dentro">
-    <p class="firma" aria-hidden="true">Revenge</p>
-    <p>Ctrl-Alt-Revenge è un'opera di fantasia. SIDERA, ARIA+, MANODOPERA e tutti i personaggi sono inventati, e ogni somiglianza con persone o aziende reali è casuale. I luoghi e i riti di Taranto sono veri, e li raccontiamo con rispetto.</p>
-    <ul class="piede__link">
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="https://github.com/luigismith/ctrl-alt-revenge">Il codice del sito</a></li>
-      <li><a href="en/" hreflang="en" lang="en">English</a></li>
-    </ul>
-    <p class="piede__piccolo">Caratteri: Bungee, Archivo (SIL Open Font License), Permanent Marker, Special Elite (Apache 2.0). Le superfici di cartone vengono dal set del gioco.</p>
-  </div>
-</footer>
-<dialog class="lightbox" id="lightbox" aria-label="Immagini di gioco">
-  <div class="lightbox__dentro"><img alt=""></div>
-  <button type="button" class="lightbox__prec" aria-label="Immagine precedente">&#9664;</button>
-  <button type="button" class="lightbox__succ" aria-label="Immagine successiva">&#9654;</button>
-  <button type="button" class="lightbox__chiudi" aria-label="Chiudi">&times;</button>
-</dialog>
-<script>
-/* Immagini di gioco: senza JavaScript il clic apre il JPEG a piena grandezza; con JavaScript si apre qui. */
-(function () {
-  var d = document.getElementById("lightbox");
-  var voci = [].slice.call(document.querySelectorAll(".scatto a"));
-  if (!d || !d.showModal || !voci.length) return;
-  var img = d.querySelector("img"), i = 0;
-  function mostra(n) {
-    i = (n + voci.length) % voci.length;
-    img.src = voci[i].href;
-    img.alt = voci[i].querySelector("img").alt;
-  }
-  voci.forEach(function (a, n) {
-    a.addEventListener("click", function (e) { e.preventDefault(); mostra(n); d.showModal(); });
-  });
-  d.querySelector(".lightbox__prec").addEventListener("click", function () { mostra(i - 1); });
-  d.querySelector(".lightbox__succ").addEventListener("click", function () { mostra(i + 1); });
-  d.querySelector(".lightbox__chiudi").addEventListener("click", function () { d.close(); });
-  d.addEventListener("click", function (e) { if (e.target === d || e.target.classList.contains("lightbox__dentro")) d.close(); });
-  d.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") mostra(i - 1);
-    if (e.key === "ArrowRight") mostra(i + 1);
-  });
-})();
-</script>
-<script>
-/* Il modello 3D di GIG: lo script del visualizzatore (1 MB) parte solo se il file del modello esiste,
-   il browser ha WebGL e la sezione sta per entrare nello schermo. Altrimenti resta la foto. */
-(function () {
-  var f = document.querySelector("[data-modello]");
-  if (!f || !("IntersectionObserver" in window)) return;
-  try {
-    var c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
-  } catch (e) { return; }
-  var io = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    io.disconnect();
-    fetch(f.dataset.modello, { method: "HEAD" }).then(function (r) {
-      if (!r.ok) throw 0;
-      var s = document.createElement("script");
-      s.type = "module"; s.src = f.dataset.script; s.onload = monta;
-      document.head.appendChild(s);
-    }).catch(function () {});
-  }, { rootMargin: "200px" });
-  io.observe(f);
-  function monta() {
-    var mv = document.createElement("model-viewer");
-    mv.setAttribute("src", f.dataset.modello);
-    mv.setAttribute("alt", f.dataset.alt);
-    mv.setAttribute("camera-controls", "");
-    mv.setAttribute("disable-pan", "");
-    mv.setAttribute("touch-action", "pan-y");
-    mv.setAttribute("interaction-prompt", "none");
-    mv.setAttribute("shadow-intensity", "1");
-    mv.setAttribute("environment-image", "neutral");
-    mv.setAttribute("min-camera-orbit", "auto auto 60%");
-    mv.setAttribute("max-camera-orbit", "auto auto 140%");
-    mv.addEventListener("load", function () {
-      f.classList.add("f-3d");
-      f.querySelector(".didascalia-3d").hidden = false;
-    });
-    f.querySelector(".cornice-3d").appendChild(mv);
-  }
-})();
-</script>
-<script>
-/* «Stampala»: il blocco compare solo se il file STL esiste davvero; l'anteprima 3D solo se c'è anche il .glb. */
-(function () {
-  var b = document.getElementById("stampala");
-  if (!b || !window.fetch) return;
-  fetch(b.dataset.stl, { method: "HEAD" }).then(function (r) {
-    if (!r.ok) throw 0;
-    b.hidden = false;
-    return fetch(b.dataset.glb, { method: "HEAD" });
-  }).then(function (r) {
-    if (!r || !r.ok) { b.querySelector(".stampa__anteprima").hidden = true; return; }
-    var c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) { b.querySelector(".stampa__anteprima").hidden = true; return; }
-    var s = document.createElement("script");
-    s.type = "module"; s.src = b.dataset.script;
-    s.onload = function () {
-      var mv = document.createElement("model-viewer");
-      mv.setAttribute("src", b.dataset.glb);
-      mv.setAttribute("alt", b.dataset.alt);
-      ["camera-controls", "disable-pan"].forEach(function (a) { mv.setAttribute(a, ""); });
-      mv.setAttribute("touch-action", "pan-y");
-      mv.setAttribute("interaction-prompt", "none");
-      mv.setAttribute("shadow-intensity", "1");
-      mv.setAttribute("environment-image", "neutral");
-      b.querySelector(".cornice-stampa").appendChild(mv);
-    };
-    document.head.appendChild(s);
-  }).catch(function () {});
-})();
-</script>
+<footer><p>Il gioco è di <a href="https://luigimassari.com/">Luigi Massari</a>, a Taranto. È un progetto personale: non ha una data di uscita e non è in vendita.</p><p>SIDERA e le persone di questa storia sono inventate. Dati della mappa: © OpenStreetMap e Overture Maps (ODbL), EMODnet, TINITALY dell'INGV (CC BY 4.0).</p><p class="vie"><a href="https://luigismith.github.io/ctrl-alt-revenge-2d/">La prima versione, in 2D</a><a href="https://github.com/luigismith/ctrl-alt-revenge">Il codice di questa pagina</a><a href="privacy.html">Privacy</a></p></footer>
 </body>
 </html>

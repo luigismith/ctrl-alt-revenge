@@ -6,17 +6,14 @@ uscita: 2026-11-17
 stato: pronto
 fonte: docs/media
 tavole:
-  - media: cancello.jpg
-    testo: "Il cancello laterale del cimitero, sul set del prologo."
-    alt: "GIG, un pupazzo con la barba bianca e la camicia gialla, cammina lungo il muro di tufo del cimitero coperto di manifesti strappati."
-  - media: cancello-vicino.jpg
-    testo: "GIG da vicino. Il muro è fatto di conci di cartone dipinti uno per uno."
-    alt: "GIG di profilo davanti al muro di tufo coperto di manifesti: un occhio, una mano, un sole, un'onda."
-  - media: cimitero-gioco.jpg
-    testo: "Dentro il cimitero, dal gioco: 15 pose al secondo, come un pupazzo."
-    alt: "Il cimitero visto di lato: GIG corre sul selciato rosso davanti a una fila di lapidi."
+  - media: viale.webp
+    testo: "Il viale del cimitero di San Brunone."
+    alt: "GIG di spalle nel viale del cimitero, sotto un cielo rosso."
+  - media: tetti.webp
+    testo: "I tetti sotto la pioggia."
+    alt: "GIG corre su un tetto bagnato."
 didascalia: |
-  Taranto, 2087. Il cancello laterale del cimitero, sul set del prologo.
-  Taranto, 2087. The side gate of the cemetery, on the prologue set.
-hashtag: [ctrlaltrevenge, indiegame, unrealengine5, gamedev, taranto]
+  Taranto, 2087. Prova a secco.
+  Taranto, 2087. Dry run.
+hashtag: [ctrlaltrevenge, taranto, indiegame, gamedev, threejs]
 ai: false

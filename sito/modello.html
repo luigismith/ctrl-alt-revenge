@@ -1,323 +1,51 @@
 <!doctype html>
+<!-- Il modello della pagina: strumenti/genera_sito.py lo riempie con sito/testi/it.json e en.json, e scrive docs/index.html e docs/en/index.html.
+     I titoli dipinti (sito/scritte/*.svg) sono fatti con le lettere del gioco. Se cambia un titolo va rifatta anche la scritta. -->
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{meta.titolo}}</title>
 <meta name="description" content="{{meta.descrizione}}">
-<meta property="og:title" content="Ctrl-Alt-Revenge">
-<meta property="og:description" content="{{meta.og_descrizione}}">
-<meta property="og:image" content="{{url_sito}}media/cancello.jpg">
-<meta property="og:image:alt" content="{{meta.og_alt}}">
-<meta property="og:locale" content="{{meta.og_locale}}">
+<meta name="theme-color" content="#5d4a3f">
 <link rel="canonical" href="{{url_pagina}}">
-<link rel="alternate" hreflang="it" href="{{url_sito}}">
-<link rel="alternate" hreflang="en" href="{{url_sito}}en/">
-<link rel="preload" href="{{base}}font/Bungee-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="it" href="{{url_sito}}"><link rel="alternate" hreflang="en" href="{{url_sito}}en/"><link rel="alternate" hreflang="x-default" href="{{url_sito}}">
+<meta property="og:type" content="website"><meta property="og:title" content="{{meta.titolo}}"><meta property="og:description" content="{{meta.descrizione}}"><meta property="og:url" content="{{url_pagina}}"><meta property="og:locale" content="{{meta.locale}}">
+<meta property="og:image" content="{{url_sito}}media/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{{meta.og_alt}}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{base}}stile.css">
 </head>
 <body>
-<a class="salta" href="#contenuto">{{ui.salta}}</a>
-
-<header class="testata">
-  <div class="testata__dentro">
-    <a class="marchio-mini" href="./" aria-label="{{ui.marchio_label}}">
-      <span class="tasto tasto--mini">Ctrl</span><span class="tasto tasto--mini">Alt</span><span class="spray-mini">Revenge</span>
-    </a>
-    <nav class="menu" aria-label="{{ui.sezioni}}">
-      <ul>
-        <li><a href="#gioco">{{nav.gioco}}</a></li>
-        <li><a href="#galleria">{{nav.galleria}}</a></li>
-        <li><a href="#mondo">{{nav.mondo}}</a></li>
-        <li><a href="#gig">GIG</a></li>
-        <li><a href="#laboratorio">{{nav.laboratorio}}</a></li>
-        <li><a href="#come">{{nav.come}}</a></li>
-      </ul>
-    </nav>
-    <a class="lingua" href="{{url_altra}}" hreflang="{{altra_lang}}" lang="{{altra_lang}}">{{altra_sigla}}</a>
-  </div>
+<a class="salta" href="#contenuto">{{nav.salta}}</a>
+<header class="eroe">
+  <img class="muro" src="{{base}}media/muro.webp" srcset="{{base}}media/muro-900.webp 900w, {{base}}media/muro.webp 1920w" sizes="100vw" width="1920" height="1080" alt="{{eroe.alt}}" fetchpriority="high">
+  <a class="lingua" href="{{url_altra}}" lang="{{altra_lang}}" hreflang="{{altra_lang}}">{{nav.altra}}</a>
+  <div class="testo"><h1><span class="solo-voce">CTRL+ALT REVENGE</span><img src="{{base}}insegna-carta.svg" alt="" width="900" height="126"></h1><p>{{eroe.testo}}</p><p><a class="tasto" href="{{eroe.url}}">{{eroe.gioco}}</a></p><p class="nota">{{eroe.nota}}</p></div>
 </header>
-
 <main id="contenuto">
-
-<section class="eroe" aria-labelledby="titolo">
-  <div class="eroe__dentro">
-    <h1 id="titolo" class="marchio" aria-label="Ctrl-Alt-Revenge">
-      <span class="tasto" aria-hidden="true">Ctrl</span>
-      <span class="tasto tasto--due" aria-hidden="true">Alt</span>
-      <span class="spray" aria-hidden="true">Revenge</span>
-    </h1>
-    <p class="motto"><span>{{eroe.motto_1}}</span> <span>{{eroe.motto_2}}</span> <span>{{eroe.motto_3}}</span></p>
-
-    <figure class="teatrino">
-      <div class="teatrino__boccascena">
-        <picture>
-          <source srcset="{{base}}media/cancello.webp" type="image/webp">
-          <img src="{{base}}media/cancello.jpg" width="1920" height="1080" alt="{{eroe.alt}}">
-        </picture>
-      </div>
-      <div class="strati" aria-hidden="true"></div>
-      <figcaption class="nastro-scritta">{{eroe.didascalia}}</figcaption>
-    </figure>
-
-    <div class="etichette">
-      <p class="cartellino">{{eroe.genere}}</p>
-      <p class="cartellino cartellino--giallo">{{eroe.sviluppo}}</p>
-      <p class="cartellino cartellino--carta">{{eroe.social}}</p>
-    </div>
+<section class="immagini">
+  <h2><span class="solo-voce">{{immagini.titolo}}</span>{{SCRITTA.immagini}}</h2><p class="intro">{{immagini.intro}}</p>
+  <div class="foto">
+    <figure class="tutta"><img src="{{base}}media/viale.webp" srcset="{{base}}media/viale-900.webp 900w, {{base}}media/viale.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="{{immagini.viale_alt}}"><figcaption>{{immagini.viale}}</figcaption></figure>
+    <figure class=""><img src="{{base}}media/cupole.webp" srcset="{{base}}media/cupole-900.webp 900w, {{base}}media/cupole.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="{{immagini.cupole_alt}}"><figcaption>{{immagini.cupole}}</figcaption></figure>
+    <figure class=""><img src="{{base}}media/porto.webp" srcset="{{base}}media/porto-900.webp 900w, {{base}}media/porto.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="{{immagini.porto_alt}}"><figcaption>{{immagini.porto}}</figcaption></figure>
+    <figure class="tutta"><img src="{{base}}media/tetti.webp" srcset="{{base}}media/tetti-900.webp 900w, {{base}}media/tetti.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="{{immagini.tetti_alt}}"><figcaption>{{immagini.tetti}}</figcaption></figure>
+    <figure class=""><img src="{{base}}media/presa.webp" srcset="{{base}}media/presa-900.webp 900w, {{base}}media/presa.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="{{immagini.presa_alt}}"><figcaption>{{immagini.presa}}</figcaption></figure>
+    <figure class=""><img src="{{base}}media/moto.webp" srcset="{{base}}media/moto-900.webp 900w, {{base}}media/moto.webp 1920w" sizes="(min-width: 800px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="{{immagini.moto_alt}}"><figcaption>{{immagini.moto}}</figcaption></figure>
   </div>
 </section>
-
-<section id="gioco" class="sezione sezione--cartone" aria-labelledby="t-gioco">
-  <div class="dentro">
-    <h2 id="t-gioco" class="insegna">{{gioco.titolo}}</h2>
-    <p class="attacco">{{gioco.attacco}}</p>
-
-    <div class="gioco">
-      <figure class="tv">
-        <div class="tv__cassa">
-          <div class="tv__schermo">
-            <picture>
-              <source srcset="{{base}}media/cimitero-gioco.webp" type="image/webp">
-              <img src="{{base}}media/cimitero-gioco.jpg" width="1600" height="750" loading="lazy" alt="{{gioco.alt}}">
-            </picture>
-          </div>
-          <div class="tv__manopole" aria-hidden="true"><i></i><i></i></div>
-        </div>
-        <figcaption>{{gioco.didascalia}}</figcaption>
-      </figure>
-
-      <ol class="ingredienti">
-        <li class="pezzo pezzo--a">
-          <span class="numero">1</span>
-          <h3>{{gioco.platform_titolo}}</h3>
-          <p>{{gioco.platform_testo}}</p>
-        </li>
-        <li class="pezzo pezzo--b">
-          <span class="numero">2</span>
-          <h3>{{gioco.arene_titolo}}</h3>
-          <p>{{gioco.arene_testo}}</p>
-        </li>
-        <li class="pezzo pezzo--c">
-          <span class="numero">3</span>
-          <h3>{{gioco.hacking_titolo}}</h3>
-          <p>{{gioco.hacking_testo}}</p>
-        </li>
-      </ol>
-    </div>
-  </div>
+<section class="come">
+  <h2><span class="solo-voce">{{come.titolo}}</span>{{SCRITTA.come}}</h2>
+  <dl>
+    <div><dt>{{come.citta}}</dt><dd>{{come.citta_t}}</dd></div>
+    <div><dt>{{come.persone}}</dt><dd>{{come.persone_t}}</dd></div>
+    <div><dt>{{come.luce}}</dt><dd>{{come.luce_t}}</dd></div>
+    <div><dt>{{come.suono}}</dt><dd>{{come.suono_t}}</dd></div>
+    <div><dt>{{come.motore}}</dt><dd>{{come.motore_t}}</dd></div>
+  </dl>
 </section>
-
-<section id="galleria" class="sezione sezione--carta" aria-labelledby="t-galleria">
-  <div class="dentro">
-    <h2 id="t-galleria" class="insegna">{{galleria.titolo}}</h2>
-{{GALLERIA}}
-  </div>
-</section>
-
-<section id="mondo" class="sezione sezione--nube" aria-labelledby="t-mondo">
-  <div class="dentro mondo">
-    <div class="mondo__testo">
-      <h2 id="t-mondo" class="insegna insegna--chiara">{{mondo.titolo}}</h2>
-      <p>{{mondo.p1}}</p>
-      <p>{{mondo.p2}}</p>
-      <p class="mondo__chiusa">{{mondo.chiusa}}</p>
-    </div>
-
-    <div class="mondo__bacheca">
-      <aside class="manifesto" aria-label="{{mondo.manifesto_label}}">
-        <p class="manifesto__marchio">ARIA<span>+</span></p>
-        <p class="manifesto__slogan">{{mondo.slogan}}</p>
-        <p class="manifesto__piccolo">{{mondo.slogan_sotto}}</p>
-        <p class="manifesto__nota">{{mondo.manifesto_nota}}</p>
-      </aside>
-      <figure class="polaroid polaroid--storta">
-        <picture>
-          <source srcset="{{base}}media/torretta-scritta.webp" type="image/webp">
-          <img src="{{base}}media/torretta-scritta.jpg" width="1280" height="720" loading="lazy" alt="{{mondo.torretta_alt}}">
-        </picture>
-        <figcaption>{{mondo.torretta_didascalia}}</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="gig" class="sezione sezione--carta" aria-labelledby="t-gig">
-  <div class="dentro gig">
-    <figure class="polaroid polaroid--grande" data-modello="{{base}}modelli/gig.glb" data-script="{{base}}vendor/model-viewer-4.3.1.min.js" data-alt="{{gig.viewer_alt}}">
-      <div class="cornice-3d">
-        <picture>
-          <source srcset="{{base}}media/cancello-vicino.webp" type="image/webp">
-          <img src="{{base}}media/cancello-vicino.jpg" width="1600" height="900" loading="lazy" alt="{{gig.alt}}">
-        </picture>
-      </div>
-      <span class="timbro" aria-hidden="true">{{gig.timbro}}</span>
-      <figcaption class="didascalia-3d" hidden>{{gig.viewer_did}}</figcaption>
-    </figure>
-    <div class="gig__testo">
-      <h2 id="t-gig" class="insegna">GIG</h2>
-      <p class="gig__nome">{{gig.nome}}</p>
-      <p>{{gig.p1}}</p>
-      <p>{{gig.p2}}</p>
-      <p class="nota-mano">{{gig.nota}}</p>
-    </div>
-  </div>
-  <div class="dentro stampa" id="stampala" data-stl="{{base}}modelli/gig-statuetta.stl" data-glb="{{base}}modelli/gig-statuetta.glb" data-script="{{base}}vendor/model-viewer-4.3.1.min.js" data-alt="{{stampa.alt}}" hidden>
-    <div class="stampa__anteprima">
-      <div class="cornice-stampa"></div>
-      <p class="didascalia-3d">{{stampa.anteprima}}</p>
-    </div>
-    <div class="stampa__testo">
-      <h3 class="sottotitolo">{{stampa.titolo}}</h3>
-      <p>{{stampa.testo}}</p>
-      <p class="stampa__bottoni">
-        <a class="bottone" href="{{base}}modelli/gig-statuetta.stl" download>{{stampa.stl}}</a>
-        <a class="bottone" href="{{base}}modelli/gig-statuetta.3mf" download>{{stampa.mf}}</a>
-      </p>
-      <p class="demo__nota">{{stampa.formati}}</p>
-      <p class="demo__nota">{{stampa.licenza}}</p>
-    </div>
-  </div>
-</section>
-
-<section id="laboratorio" class="sezione sezione--cartone" aria-labelledby="t-lab">
-  <div class="dentro">
-    <h2 id="t-lab" class="insegna">{{lab.titolo}}</h2>
-    <p class="attacco">{{lab.attacco}}</p>
 {{LABORATORIO}}
-  </div>
-</section>
-
-<section id="come" class="sezione sezione--quaderno" aria-labelledby="t-come">
-  <div class="dentro">
-    <div class="foglio">
-      <h2 id="t-come" class="insegna insegna--piccola">{{come.titolo}}</h2>
-      <ul class="onesta">
-        <li>{{come.v1}}</li>
-        <li>{{come.v2}}</li>
-        <li>{{come.v3}}</li>
-        <li>{{come.v4}}</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 </main>
-
-<footer class="piede">
-  <div class="piede__onda" aria-hidden="true"></div>
-  <div class="dentro piede__dentro">
-    <p class="firma" aria-hidden="true">Revenge</p>
-    <p>{{piede.fantasia}}</p>
-    <ul class="piede__link">
-      <li><a href="{{base}}{{piede.privacy_url}}">{{piede.privacy}}</a></li>
-      <li><a href="{{url_codice}}">{{piede.codice}}</a></li>
-      <li><a href="{{url_altra}}" hreflang="{{altra_lang}}" lang="{{altra_lang}}">{{piede.altra_lingua}}</a></li>
-    </ul>
-    <p class="piede__piccolo">{{piede.caratteri}}</p>
-  </div>
-</footer>
-<dialog class="lightbox" id="lightbox" aria-label="{{galleria.titolo}}">
-  <div class="lightbox__dentro"><img alt=""></div>
-  <button type="button" class="lightbox__prec" aria-label="{{ui.galleria_prec}}">&#9664;</button>
-  <button type="button" class="lightbox__succ" aria-label="{{ui.galleria_succ}}">&#9654;</button>
-  <button type="button" class="lightbox__chiudi" aria-label="{{ui.galleria_chiudi}}">&times;</button>
-</dialog>
-<script>
-/* Immagini di gioco: senza JavaScript il clic apre il JPEG a piena grandezza; con JavaScript si apre qui. */
-(function () {
-  var d = document.getElementById("lightbox");
-  var voci = [].slice.call(document.querySelectorAll(".scatto a"));
-  if (!d || !d.showModal || !voci.length) return;
-  var img = d.querySelector("img"), i = 0;
-  function mostra(n) {
-    i = (n + voci.length) % voci.length;
-    img.src = voci[i].href;
-    img.alt = voci[i].querySelector("img").alt;
-  }
-  voci.forEach(function (a, n) {
-    a.addEventListener("click", function (e) { e.preventDefault(); mostra(n); d.showModal(); });
-  });
-  d.querySelector(".lightbox__prec").addEventListener("click", function () { mostra(i - 1); });
-  d.querySelector(".lightbox__succ").addEventListener("click", function () { mostra(i + 1); });
-  d.querySelector(".lightbox__chiudi").addEventListener("click", function () { d.close(); });
-  d.addEventListener("click", function (e) { if (e.target === d || e.target.classList.contains("lightbox__dentro")) d.close(); });
-  d.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") mostra(i - 1);
-    if (e.key === "ArrowRight") mostra(i + 1);
-  });
-})();
-</script>
-<script>
-/* Il modello 3D di GIG: lo script del visualizzatore (1 MB) parte solo se il file del modello esiste,
-   il browser ha WebGL e la sezione sta per entrare nello schermo. Altrimenti resta la foto. */
-(function () {
-  var f = document.querySelector("[data-modello]");
-  if (!f || !("IntersectionObserver" in window)) return;
-  try {
-    var c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) return;
-  } catch (e) { return; }
-  var io = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    io.disconnect();
-    fetch(f.dataset.modello, { method: "HEAD" }).then(function (r) {
-      if (!r.ok) throw 0;
-      var s = document.createElement("script");
-      s.type = "module"; s.src = f.dataset.script; s.onload = monta;
-      document.head.appendChild(s);
-    }).catch(function () {});
-  }, { rootMargin: "200px" });
-  io.observe(f);
-  function monta() {
-    var mv = document.createElement("model-viewer");
-    mv.setAttribute("src", f.dataset.modello);
-    mv.setAttribute("alt", f.dataset.alt);
-    mv.setAttribute("camera-controls", "");
-    mv.setAttribute("disable-pan", "");
-    mv.setAttribute("touch-action", "pan-y");
-    mv.setAttribute("interaction-prompt", "none");
-    mv.setAttribute("shadow-intensity", "1");
-    mv.setAttribute("environment-image", "neutral");
-    mv.setAttribute("min-camera-orbit", "auto auto 60%");
-    mv.setAttribute("max-camera-orbit", "auto auto 140%");
-    mv.addEventListener("load", function () {
-      f.classList.add("f-3d");
-      f.querySelector(".didascalia-3d").hidden = false;
-    });
-    f.querySelector(".cornice-3d").appendChild(mv);
-  }
-})();
-</script>
-<script>
-/* «Stampala»: il blocco compare solo se il file STL esiste davvero; l'anteprima 3D solo se c'è anche il .glb. */
-(function () {
-  var b = document.getElementById("stampala");
-  if (!b || !window.fetch) return;
-  fetch(b.dataset.stl, { method: "HEAD" }).then(function (r) {
-    if (!r.ok) throw 0;
-    b.hidden = false;
-    return fetch(b.dataset.glb, { method: "HEAD" });
-  }).then(function (r) {
-    if (!r || !r.ok) { b.querySelector(".stampa__anteprima").hidden = true; return; }
-    var c = document.createElement("canvas");
-    if (!(c.getContext("webgl2") || c.getContext("webgl"))) { b.querySelector(".stampa__anteprima").hidden = true; return; }
-    var s = document.createElement("script");
-    s.type = "module"; s.src = b.dataset.script;
-    s.onload = function () {
-      var mv = document.createElement("model-viewer");
-      mv.setAttribute("src", b.dataset.glb);
-      mv.setAttribute("alt", b.dataset.alt);
-      ["camera-controls", "disable-pan"].forEach(function (a) { mv.setAttribute(a, ""); });
-      mv.setAttribute("touch-action", "pan-y");
-      mv.setAttribute("interaction-prompt", "none");
-      mv.setAttribute("shadow-intensity", "1");
-      mv.setAttribute("environment-image", "neutral");
-      b.querySelector(".cornice-stampa").appendChild(mv);
-    };
-    document.head.appendChild(s);
-  }).catch(function () {});
-})();
-</script>
+<footer><p>{{piede.autore}}</p><p>{{piede.finto}} {{piede.fonti}}</p><p class="vie"><a href="https://luigismith.github.io/ctrl-alt-revenge-2d/">{{piede.prima}}</a><a href="{{url_codice}}">{{piede.codice}}</a><a href="{{piede.url_privacy}}">{{piede.privacy}}</a></p></footer>
 </body>
 </html>

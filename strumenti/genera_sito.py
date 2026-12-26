@@ -2,8 +2,8 @@
 """Genera il sito: docs/index.html (italiano) e docs/en/index.html (inglese).
 
 Un solo modello (sito/modello.html) e i testi in sito/testi/<lingua>.json.
-La sezione «Dal laboratorio» si costruisce da stato.json: solo le uscite
-già pubblicate e verificate, mai la coda.
+I titoli dipinti stanno in sito/scritte/. La sezione delle uscite si costruisce
+da stato.json: solo quelle già pubblicate e verificate, mai la coda.
 
 L'indirizzo del sito non è scritto qui: si ricava dal repository in cui
 gira (GITHUB_REPOSITORY), così lo scambio dei nomi non rompe niente.
@@ -27,9 +27,9 @@ URL_SITO = f"https://{PROPRIETARIO}.github.io/{NOME}/"
 URL_CODICE = f"https://github.com/{REPO}"
 
 LINGUE = {
-    # lingua: (cartella di uscita, prefisso per i file comuni, link all'altra lingua, altra lingua, sigla)
-    "it": ("", "", "en/", "en", "EN"),
-    "en": ("en/", "../", "../", "it", "IT"),
+    # lingua: (cartella di uscita, prefisso per i file comuni, link all'altra lingua, altra lingua)
+    "it": ("", "", "en/", "en"),
+    "en": ("en/", "../", "../", "it"),
 }
 
 # Le chiavi che finiscono dentro un attributo HTML si proteggono; le altre
@@ -57,65 +57,43 @@ def leggi_uscite():
     return sorted(uscite, key=lambda u: u["quando"], reverse=True)
 
 
-def laboratorio(t, base, uscite):
+def scritta(lingua, chiave):
+    """Un titolo dipinto con le lettere del gioco: sito/scritte/<lingua>-<chiave>.svg."""
+    return (RADICE / "sito" / "scritte" / f"{lingua}-{chiave}.svg").read_text(encoding="utf-8").strip()
+
+
+def laboratorio(t, lingua, base, uscite):
+    """Le uscite sui social. Finché non ce n'è nessuna la sezione non c'è."""
     if not uscite:
-        return (
-            '    <div class="scatola-vuota">\n'
-            f'      <p class="scatola-vuota__scritta">{t["lab.vuoto"]}</p>\n'
-            '      <ul class="bacheca-vuota" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>\n'
-            "    </div>"
-        )
+        return ""
     schede = []
     for u in uscite[:12]:
-        dove = t["lab.apri_yt"] if u.get("rete") == "youtube" else t["lab.apri_ig"]
+        dove = t["uscite.apri_yt"] if u.get("rete") == "youtube" else t["uscite.apri_ig"]
         testo = html.escape(u.get("titolo", ""))
         schede.append(
-            '      <li class="uscita">'
-            f'<a href="{html.escape(u["permalink"])}">'
+            f'    <li><a href="{html.escape(u["permalink"])}">'
             f'<img src="{base}{html.escape(u["anteprima"])}" alt="" loading="lazy" width="400" height="500">'
-            f'<span class="uscita__data">{u["quando"][:10]}</span>'
-            f'<span class="uscita__titolo">{testo}</span>'
-            f'<span class="uscita__dove">{dove}</span></a></li>'
+            f"<span>{testo}</span><small>{dove}</small></a></li>"
         )
-    return '    <ul class="uscite">\n' + "\n".join(schede) + "\n    </ul>"
-
-
-FOTO_GALLERIA = [
-    "01_platform_galleria_appiglio", "02_platform_acqua_elettrica", "03_platform_tetti_doppio_salto",
-    "04_fuga_vicolo_rider", "05_fuga_droni_trincea", "06_arena_cancello_rider", "07_arena_bruto_esattore",
-    "08_hacking_braccio", "09_filmato_murale_catena", "10_filmato_pignoramento", "12_panorama_ponte_girevole",
-]
-
-
-def galleria(t, base):
-    """Le immagini di gioco, nell'ordine dei numeri. Senza didascalie: solo il testo alternativo."""
-    voci = []
-    for nome in FOTO_GALLERIA:
-        alt = html.escape(t[f"galleria.a{nome[:2]}_alt"], quote=True)
-        voci.append(
-            '      <li class="scatto">'
-            f'<a href="{base}media/galleria/{nome}.jpg">'
-            f'<img src="{base}media/galleria/{nome}-800.webp" width="800" height="450" loading="lazy" alt="{alt}">'
-            "</a></li>"
-        )
-    return '    <ul class="galleria">\n' + "\n".join(voci) + "\n    </ul>"
+    return (
+        f'<section class="uscite">\n  <h2><span class="solo-voce">{t["uscite.titolo"]}</span>{scritta(lingua, "uscite")}</h2>\n'
+        "  <ul>\n" + "\n".join(schede) + "\n  </ul>\n</section>"
+    )
 
 
 def genera():
     modello = MODELLO.read_text(encoding="utf-8")
     uscite = leggi_uscite()
-    for lingua, (cartella, base, url_altra, altra_lang, altra_sigla) in LINGUE.items():
+    for lingua, (cartella, base, url_altra, altra_lang) in LINGUE.items():
         testi = appiattisci(json.loads((TESTI / f"{lingua}.json").read_text(encoding="utf-8")))
         valori = {k: (html.escape(v, quote=True) if ATTRIBUTI.search(k) else v) for k, v in testi.items()}
         valori.update({
             "lang": lingua, "base": base, "url_altra": url_altra,
-            "altra_lang": altra_lang, "altra_sigla": altra_sigla,
+            "altra_lang": altra_lang,
             "url_sito": URL_SITO, "url_pagina": URL_SITO + cartella, "url_codice": URL_CODICE,
-            "LABORATORIO": laboratorio(testi, base, uscite),
-            "GALLERIA": galleria(testi, base),
-            "ui.galleria_chiudi": html.escape(testi["galleria.chiudi"], quote=True),
-            "ui.galleria_prec": html.escape(testi["galleria.prec"], quote=True),
-            "ui.galleria_succ": html.escape(testi["galleria.succ"], quote=True),
+            "LABORATORIO": laboratorio(testi, lingua, base, uscite),
+            "SCRITTA.immagini": scritta(lingua, "immagini"),
+            "SCRITTA.come": scritta(lingua, "come"),
         })
         pagina = re.sub(r"\{\{([\w.]+)\}\}", lambda m: valori[m.group(1)] if m.group(1) in valori else m.group(0), modello)
         rimasti = re.findall(r"\{\{[\w.]+\}\}", pagina)

@@ -8,7 +8,7 @@ Cosa fa:
 1. chiede l'ID client e il segreto client del client OAuth «App desktop»
    (si incollano, non si vedono mentre si scrivono);
 2. apre il browser sul consenso di Google: lì si sceglie il CANALE del gioco
-   (l'account brand Ctrl-Alt-Revenge), non quello personale;
+   (l'account brand CTRL+ALT REVENGE), non quello personale;
 3. riceve la risposta su 127.0.0.1, scambia il codice (con PKCE) e controlla
    quale canale ha dato il consenso;
 4. se il canale è giusto, carica YT_CLIENT_ID, YT_CLIENT_SECRET e
@@ -78,7 +78,7 @@ def main():
         "code_challenge": sfida, "code_challenge_method": "S256"})
     t = threading.Thread(target=server.handle_request, daemon=True)
     t.start()
-    print("\nSi apre il browser. Scegli il canale Ctrl-Alt-Revenge (account brand), poi «Consenti».")
+    print("\nSi apre il browser. Scegli il canale CTRL+ALT REVENGE (account brand), poi «Consenti».")
     print("Se Google avvisa «app non verificata»: Avanzate → vai al progetto (è il tuo).")
     webbrowser.open(url)
     t.join(timeout=600)

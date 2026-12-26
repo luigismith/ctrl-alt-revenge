@@ -1,6 +1,6 @@
-# Ctrl-Alt-Revenge: il sito e i social che vanno da soli
+# CTRL+ALT REVENGE: la pagina e i social che vanno da soli
 
-Progetto del 15 novembre 2026, sessione `caru-social`. Da approvare dalla regia prima di costruire.
+Progetto del 15 novembre 2026, aggiornato il 26 dicembre 2026 per il gioco nuovo.
 
 Il modello è Elettrofoni (`luigismith/DIVULGA`): pubblica GitHub Actions, Claude prepara soltanto. Da Elettrofoni si riusano il codice provato e le sue lezioni (cron che salta, finestra oraria, stato salvato subito, niente retry, verifica sul permalink). Qui cambia una cosa: le reti di sicurezza sono script, non routine Claude.
 
@@ -95,10 +95,9 @@ tipo: carosello            # carosello | immagine | reel   (reel => anche Short)
 uscita: 2026-11-20         # il giorno previsto; slitta se salta
 fonte: inbox/2026-11-18-cancello
 media: [cancello_davanti.png, ...]
-tavole: cartone            # modello delle tavole (vedi §6)
 didascalia: |
   Testo italiano, poi una riga in inglese.
-hashtag: [ctrlaltrevenge, indiegame, unrealengine5, stopmotion, taranto]   # max 5
+hashtag: [ctrlaltrevenge, taranto, indiegame, gamedev, threejs]   # max 5
 youtube:                   # solo per i reel
   titolo: "..."            # max 100 caratteri
   descrizione: |
@@ -142,27 +141,25 @@ stato: pronto              # bozza | pronto
 - **Quota:** `videos.insert` ha un suo contatore da 100 caricamenti al giorno. A noi ne serve uno a settimana, quindi l'audit per la quota non serve.
 - **Il refresh token scade dopo 7 giorni** se la schermata di consenso è in stato «Testing». Va messa «In production» prima di generare il token. Con gli ambiti `youtube.upload` e `youtube.readonly` Google mostrerà a Luigi l'avviso «app non verificata»: per un solo utente si prosegue senza verifica. Il token muore anche dopo 6 mesi senza uso: la sentinella lo usa una volta a settimana, così resta vivo.
 - **Shorts:** l'API non ha un campo «Short». Un video verticale di al massimo 3 minuti diventa Short da solo. Teniamo i video sotto i 90 secondi, così valgono anche come reel.
-- **Etichetta «contenuto alterato o sintetico»:** si imposta con `status.containsSyntheticMedia` solo se la nota dice `ai: sì`, cioè per immagini realistiche generate. Il gioco animato e i pupazzi non la richiedono. Su Instagram si segue la stessa regola (al passo 4 controllo se l'API espone l'etichetta; se non la espone, una riga nella didascalia).
+- **Etichetta «contenuto alterato o sintetico»:** si imposta con `status.containsSyntheticMedia` solo se la nota dice `ai: sì`, cioè per immagini realistiche generate. Le schermate del gioco non la richiedono. Su Instagram si segue la stessa regola (al passo 4 controllo se l'API espone l'etichetta; se non la espone, una riga nella didascalia).
 
-## 6. Il sito
+## 6. La pagina dei lavori
+
+Il sito del gioco è `https://luigimassari.com/ctrl-alt-revenge/` e non sta in questo repository. Qui c'è la pagina che racconta come nasce.
 
 - **Pagine:** `docs/index.html` (italiano) e `docs/en/index.html` (inglese), generate da `strumenti/genera_sito.py` con `sito/modello.html` e i testi `sito/testi/it.json` e `en.json`. Poi `privacy.html` e `cancellazione-dati.html`, che servono all'app Meta, e la pagina 404.
-- **Sezioni:**
-  - l'apertura con la tavola del cancello o il video;
-  - il gioco (platform d'azione in 2,5D, arene, hacking);
-  - il mondo (Taranto 2087, da `docs/mondo.md` del vecchio sito, senza spoiler);
-  - i personaggi del prologo;
-  - «Dal laboratorio», l'elenco delle uscite social con i permalink, aggiornato dagli script dopo ogni pubblicazione;
-  - come è fatto, con onestà: Unreal Engine 5, personaggi che sembrano pupazzi da stop motion e set di cartone, gli strumenti usati, nessuna data di uscita, progetto personale non in vendita.
-- **Aspetto:** il diorama di carU, con cartone ondulato, nastro, carta strappata, stencil e titoli decisi anni '90. Niente pixel art. Le tavole social escono dagli stessi modelli HTML (Playwright → JPEG 1080×1350 e 1080×1920), così sito e post sembrano dello stesso mondo.
-- **Leggero:** HTML e CSS fatti a mano, poco JavaScript, immagini WebP con il loro JPEG di riserva, video solo dove serve.
+- **Sezioni:** l'apertura, che manda al sito del gioco; le immagini; come nasce; le uscite social, che compaiono da sole quando ce n'è almeno una.
+- **Aspetto:** l'intonaco dei muri del gioco e la vernice blu. I titoli sono dipinti con le lettere del gioco e stanno in `sito/scritte/`: se cambia un titolo va rifatta la scritta. Le tavole social (`sito/tavola.html`) hanno la foto sopra e la frase sull'intonaco sotto.
+- **Immagini:** solo schermate del gioco, senza ritocchi.
+- **Leggera:** HTML e CSS fatti a mano, niente JavaScript, immagini WebP.
+- In `docs/modelli/` restano il modello di GIG e la statuetta della prima versione, per chi ha già il link. La pagina non ne parla.
 
 ## 7. Le Actions
 
 | Workflow | Quando | Cosa fa |
 |---|---|---|
 | `controlli.yml` | a ogni push | valida la coda e il sito |
-| `pubblica-ig.yml` | mar/ven/dom, tre passate, più cron-job.org | prossima uscita IG: tavole, deploy Pages, pubblica, salva lo stato, storia, verifica sul permalink, aggiorna «Dal laboratorio» |
+| `pubblica-ig.yml` | mar/ven/dom, tre passate, più cron-job.org | prossima uscita IG: tavole, deploy Pages, pubblica, salva lo stato, storia, verifica sul permalink, aggiorna le uscite nella pagina |
 | `pubblica-yt.yml` | dopo il reel (si accoda) e con una passata propria | carica lo Short, verifica sul permalink e con oEmbed (risponde solo se il video è pubblico) |
 | `pages.yml` | a ogni modifica di `docs/` | deploy del sito |
 | `sentinella.yml` | ogni sera alle 23:25 | vedi sotto |
@@ -198,7 +195,7 @@ Le issue arrivano per email a Luigi e la regia le vede con `gh issue list`.
 **Resta a Luigi, una volta sola** (la lista passo per passo è in [`ACCENSIONE.md`](ACCENSIONE.md)):
 1. creare dal telefono l'account Instagram del gioco e passarlo a professionale (creator);
 2. creare un'app Meta nuova, con «Instagram API with Instagram Login», aggiungere l'account come tester e generare il token. L'app è nuova e non si riusa quella di Elettrofoni, così un problema su una non ferma l'altra e non si toccano le impostazioni di Elettrofoni;
-3. creare il canale YouTube del gioco (account brand con il nome Ctrl-Alt-Revenge);
+3. creare il canale YouTube del gioco (account brand con il nome CTRL+ALT REVENGE);
 4. su Google Cloud:
    - un progetto nuovo con YouTube Data API v3 attiva;
    - la schermata di consenso esterna, in produzione;
@@ -233,5 +230,5 @@ Zero: le Actions sono gratuite sui repository pubblici, Pages e cron-job.org son
 4. Il pubblicatore di YouTube Shorts e la sua prova a secco.
 5. ✅ La sentinella e la sua prova (`strumenti/sentinella.py`, `prove/prova_sentinella.py`).
 6. Il workflow delle Pages.
-7. ✅ La pagina «Accensione di Ctrl-Alt-Revenge» con i passi di Luigi: [`ACCENSIONE.md`](ACCENSIONE.md).
+7. ✅ La pagina «Accensione di CTRL+ALT REVENGE» con i passi di Luigi: [`ACCENSIONE.md`](ACCENSIONE.md).
 8. Con il via della regia: la routine, poi il primo post e il primo Short, poi lo scambio dei nomi.

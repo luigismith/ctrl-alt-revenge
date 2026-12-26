@@ -1,115 +1,62 @@
 {
   "meta": {
-    "titolo": "Ctrl-Alt-Revenge · Taranto, 2087",
-    "descrizione": "Taranto, 2087, Giovedì Santo. Un platform d'azione in 2,5D con personaggi che sembrano pupazzi da stop motion e una città di cartone, dove l'aria e le braccia si pagano a rate. In sviluppo, progetto personale.",
-    "og_descrizione": "Taranto, 2087. È Giovedì Santo, e sono venuti a pignorargli il braccio.",
-    "og_alt": "GIG, un pupazzo con la barba bianca e la camicia gialla, cammina lungo il muro del cimitero coperto di manifesti strappati.",
-    "og_locale": "it_IT"
-  },
-  "ui": {
-    "salta": "Vai al contenuto",
-    "marchio_label": "Ctrl-Alt-Revenge, inizio",
-    "sezioni": "Sezioni del sito"
+    "titolo": "CTRL+ALT REVENGE, dietro le quinte del gioco",
+    "descrizione": "Come nasce CTRL+ALT REVENGE, un gioco d'azione in terza persona ambientato a Taranto nel 2087: le immagini, la mappa, i personaggi, i suoni.",
+    "og_alt": "Un muro di Taranto con la scritta REVENGE in blu. Una macchinetta bianca la sta coprendo.",
+    "locale": "it_IT"
   },
   "nav": {
-    "gioco": "Il gioco",
-    "galleria": "Immagini",
-    "mondo": "Il mondo",
-    "laboratorio": "Dal laboratorio",
-    "come": "Come è fatto"
+    "salta": "Vai al contenuto",
+    "altra": "English"
   },
   "eroe": {
-    "motto_1": "Taranto, 2087. Giovedì Santo.",
-    "motto_2": "I perdoni escono dal Carmine, scalzi.",
-    "motto_3": "Al cimitero, due Esattori vengono a pignorare un braccio.",
-    "alt": "GIG, un pupazzo con la barba bianca e la camicia gialla, cammina lungo il muro di tufo del cimitero, coperto di manifesti strappati, accanto a un cancello di ferro.",
-    "didascalia": "Il cancello laterale del cimitero, sul set del prologo. Cattura dal gioco, novembre 2026.",
-    "genere": "Platform d'azione in 2,5D",
-    "sviluppo": "In sviluppo",
-    "social": "Instagram e YouTube: in arrivo"
+    "alt": "Un muro dei Tamburi con la scritta REVENGE dipinta in blu. Una macchinetta con un rullo la sta coprendo di bianco, e ha già cancellato le prime lettere.",
+    "testo": "Un gioco d'azione in terza persona, ambientato a Taranto nel 2087. Qui si vede come viene costruito.",
+    "gioco": "Vai al sito del gioco",
+    "nota": "La storia, il filmato e la richiesta per provarlo stanno lì.",
+    "url": "https://luigimassari.com/ctrl-alt-revenge/"
   },
-  "gioco": {
-    "titolo": "Il gioco",
-    "attacco": "Si corre, si salta due volte, si scavalca una città di cartone. La camera segue GIG di lato come un operatore sul set: stringe quando arrivano gli Esattori, si alza quando si apre la vista, gira con la strada.",
-    "alt": "Il cimitero visto di lato, dal gioco: GIG corre sul selciato rosso di polvere, davanti a una fila di lapidi e croci, con le cappelle sullo sfondo.",
-    "didascalia": "Il cimitero, dal gioco. GIG si muove a scatti, 15 pose al secondo, come un pupazzo.",
-    "platform_titolo": "Saltare",
-    "platform_testo": "Tombe, tetti, ponteggi, purificatori d'aria. Tutto quello che regge un uomo di cinquant'anni è una piattaforma.",
-    "arene_titolo": "Disarmare",
-    "arene_testo": "Gli Esattori sono gente dei quartieri, presa a giornata, con un braccio a noleggio. Non si abbattono: gli si stacca il guinzaglio.",
-    "hacking_titolo": "Sbloccare",
-    "hacking_testo": "Il braccio cyber apre quello che SIDERA ha chiuso. Ogni sua funzione era a pagamento: GIG se le riprende, una alla volta."
+  "immagini": {
+    "titolo": "Dentro il gioco",
+    "intro": "Sono schermate prese mentre il gioco va. Non c'è niente di dipinto sopra.",
+    "viale": "Il viale del cimitero di San Brunone, dove si comincia a camminare. Accanto ai cipressi ci sono i loro sostituti in metallo.",
+    "viale_alt": "GIG di spalle nel viale del cimitero, fra cipressi e alberi di metallo a dischi bianchi, sotto un cielo rosso.",
+    "cupole": "I Tamburi e le cupole di SIDERA. I palazzi stanno dove stanno quelli veri.",
+    "cupole_alt": "Una distesa di palazzi bassi e, in fondo, tre grandi capannoni bianchi e una cupola, con una ferrovia sopraelevata.",
+    "tetti": "I tetti sotto la pioggia, nel primo capitolo.",
+    "tetti_alt": "GIG corre su un tetto bagnato. Su un muro due teli rossi: «La qualità dell'aria è ottima» e «Si consiglia di tenere chiuse le finestre».",
+    "presa": "La presa: GIG ferma un braccio a noleggio.",
+    "presa_alt": "GIG tiene il braccio di un Esattore, da cui esce un cerchio di luce azzurra, fra due cisterne.",
+    "moto": "La corsa in moto, di notte, agganciati a un palo.",
+    "moto_alt": "GIG in moto, piegato in curva, con un cavo teso dal braccio di metallo.",
+    "porto": "Il porto. La torre sparisce dentro la nube.",
+    "porto_alt": "Gru nere sul porto e una torre bianca con la scritta SIDERA, che entra in una nube rossa."
   },
-  "galleria": {
-    "titolo": "Immagini di gioco",
-    "a01_alt": "GIG appeso a un appiglio nella galleria del cimitero.",
-    "a02_alt": "GIG salta una pozza di acqua elettrica in un cantiere.",
-    "a03_alt": "GIG fa il doppio salto sui tetti, di notte sotto la pioggia.",
-    "a04_alt": "GIG fugge in un vicolo, inseguito da un rider in monopattino.",
-    "a05_alt": "GIG scivola nel cortile del forno, sotto i droni.",
-    "a06_alt": "Lo scontro con un rider davanti al cancello del cimitero.",
-    "a07_alt": "GIG para con il braccio cyber il colpo di un bruto.",
-    "a08_alt": "Il braccio cyber di GIG collegato a una serratura.",
-    "a09_alt": "Da un filmato: il murale della catena sul muro del cimitero.",
-    "a10_alt": "Da un filmato: il messo con il tablet davanti al cancello.",
-    "a12_alt": "Il Ponte Girevole, il Castello Aragonese e la Città Vecchia di Taranto.",
-    "apri": "Ingrandisci",
-    "chiudi": "Chiudi",
-    "prec": "Immagine precedente",
-    "succ": "Immagine successiva"
+  "come": {
+    "titolo": "Come nasce",
+    "citta": "La città",
+    "citta_t": "Costa, strade, palazzi e fondali vengono da mappe pubbliche: OpenStreetMap, Overture Maps, EMODnet e TINITALY dell'INGV. Sopra c'è quello che la storia aggiunge: le cupole, la torre, la ferrovia sospesa, la polvere.",
+    "persone": "I personaggi",
+    "persone_t": "Partono da disegni fatti con ChatGPT e da modelli fatti con Meshy. Poi vengono ridotti a poche facce, e occhi, mani, cuciture e lacci si rifanno con degli script. Le ossa e una parte delle mosse sono di Quaternius.",
+    "luce": "Cielo, pioggia e oggetti",
+    "luce_t": "Li disegna il codice mentre il gioco va: la nube, le pozzanghere, le insegne, le tombe, i mobili del garage. Anche le lettere dei titoli di questa pagina sono quelle del gioco.",
+    "suono": "Suoni e musica",
+    "suono_t": "Passi, pioggia, porte e motori li calcola il codice, senza registrazioni. La musica è fatta con Suno.",
+    "motore": "Il motore",
+    "motore_t": "Gira nel browser, con three.js, su un computer. Il codice è scritto con Claude. Che cosa succede, come si muove e che aspetto ha lo decide Luigi Massari, che lo prova e lo fa rifare finché non va."
   },
-  "mondo": {
-    "titolo": "Sotto la nube rossa",
-    "p1": "A San Brunone le lapidi bianche non restano bianche: chi è dei Tamburi lo sa da sempre. Nel 2087 la fabbrica è spenta da più di sessant'anni, chiusa sotto cupole bianche. La nube rossa è rimasta. SIDERA la chiama «vapore di bonifica».",
-    "p2": "Per generazioni a Taranto si è dovuto scegliere fra il lavoro e la salute. SIDERA ha trovato la soluzione: li affitta tutti e due. L'aria si chiama ARIA+. Il braccio di chi si è fatto male al lavoro si chiama MANODOPERA. Chi salta una rata se lo vede spegnere a distanza. Poi arrivano gli Esattori.",
-    "chiusa": "Nel 2087 a Taranto è cambiato quasi tutto. I riti della Settimana Santa no. E qualcuno scrive ancora sui muri.",
-    "manifesto_label": "Una pubblicità di SIDERA, nel mondo del gioco",
-    "slogan": "L'aria che meriti.",
-    "slogan_sotto": "La bonifica di Taranto. In abbonamento.",
-    "manifesto_nota": "Pubblicità inventata, come SIDERA.",
-    "torretta_alt": "Una torretta ARIA+ di plastica bianca e verde menta, liscia. Qualcuno ci ha scritto sopra a spray nero, con uno stencil: CHI RESPIRA PAGA. Accanto c'è GIG, di spalle.",
-    "torretta_didascalia": "Una torretta ARIA+, in laboratorio. La scritta non è di SIDERA."
-  },
-  "gig": {
-    "alt": "GIG da vicino, di profilo, davanti a un muro di tufo coperto di manifesti: un occhio, una mano, un sole, un'onda.",
-    "timbro": "Abbonamento scaduto",
-    "nome": "Cataldo Gigante, 50 anni, dei Tamburi.",
-    "p1": "Il braccio sinistro gliel'ha preso un nastro della Linea. Quello nuovo se l'è costruito da solo, nel garage di sua madre, e poi l'ha costruito per mezza città. Quando è morto Mimmo, l'amico d'infanzia, ha fatto troppe domande: in una settimana SIDERA gli ha tolto il lavoro, la casa e il nome sui brevetti. E gli ha spento il braccio.",
-    "p2": "Burbero, ironico e testardo. Aggiusta tutto, tranne la sua vita.",
-    "nota": "Da solo non ci arriva. Gli altri li incontrerete strada facendo.",
-    "viewer_alt": "Il modello 3D di GIG, il pupazzo del gioco: lo si può girare e ingrandire.",
-    "viewer_did": "Una versione alleggerita del modello del gioco: GIG in 3D, fatto con Meshy partendo da immagini nostre. Trascina per girarlo, pizzica per ingrandire."
-  },
-  "stampa": {
-    "titolo": "Stampala",
-    "testo": "GIG da tenere sul tavolo: una statuetta pensata per la stampa 3D, con i file pronti da scaricare. Se hai una stampante, è tua.",
-    "formati": "STL va bene per quasi tutti i programmi di stampa; 3MF è lo stesso modello, con le misure in millimetri già dentro.",
-    "stl": "Scarica STL",
-    "mf": "Scarica 3MF",
-    "licenza": "Licenza <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.it\" rel=\"license noopener\">CC BY-NC 4.0</a>: puoi stamparla, regalarla e condividerla citando Ctrl-Alt-Revenge, ma non venderla.",
-    "alt": "Anteprima 3D della statuetta di GIG: la si può girare e ingrandire.",
-    "anteprima": "Anteprima della statuetta. Trascina per girarla."
-  },
-  "lab": {
-    "titolo": "Dal laboratorio",
-    "attacco": "Qui arrivano i post di Instagram e gli Shorts di YouTube, uno per uno, con il loro link.",
-    "vuoto": "Ancora niente: il set è in costruzione.",
+  "uscite": {
+    "titolo": "Le uscite",
     "apri_ig": "Apri su Instagram",
     "apri_yt": "Apri su YouTube"
   },
-  "come": {
-    "titolo": "Come è fatto, davvero",
-    "v1": "<strong>È un videogioco, fatto in Unreal Engine 5.</strong> Non è stop motion girato a mano: i personaggi sono modelli 3D che imitano i pupazzi, e si muovono a scatti come loro.",
-    "v2": "<strong>Il set imita un diorama</strong> di cartone, plastilina e materiali di recupero, come se Taranto l'avesse costruita un ragazzino con le mani giovani ma esperte. Quello che è della gente è fatto a mano. Le cose di SIDERA sono di plastica stampata: lisce, senza un'impronta.",
-    "v3": "<strong>Alcuni strumenti sono di intelligenza artificiale:</strong> immagini di riferimento e superfici dipinte con ChatGPT, modelli 3D con Meshy, voci con HeyGen, musica con Suno.",
-    "v4": "<strong>È un progetto personale.</strong> Non è in vendita e non ha una data di uscita."
-  },
   "piede": {
-    "fantasia": "Ctrl-Alt-Revenge è un'opera di fantasia. SIDERA, ARIA+, MANODOPERA e tutti i personaggi sono inventati, e ogni somiglianza con persone o aziende reali è casuale. I luoghi e i riti di Taranto sono veri, e li raccontiamo con rispetto.",
+    "autore": "Il gioco è di <a href=\"https://luigimassari.com/\">Luigi Massari</a>, a Taranto. È un progetto personale: non ha una data di uscita e non è in vendita.",
+    "finto": "SIDERA e le persone di questa storia sono inventate.",
+    "fonti": "Dati della mappa: © OpenStreetMap e Overture Maps (ODbL), EMODnet, TINITALY dell'INGV (CC BY 4.0).",
+    "prima": "La prima versione, in 2D",
+    "codice": "Il codice di questa pagina",
     "privacy": "Privacy",
-    "privacy_url": "privacy.html",
-    "codice": "Il codice del sito",
-    "altra_lingua": "English",
-    "caratteri": "Caratteri: Bungee, Archivo (SIL Open Font License), Permanent Marker, Special Elite (Apache 2.0). Le superfici di cartone vengono dal set del gioco."
+    "url_privacy": "privacy.html"
   }
 }

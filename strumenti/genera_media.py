@@ -38,6 +38,7 @@ MAX_MB_VIDEO = 50
 
 def trova_chrome():
     for c in (os.environ.get("CHROME"), r"C:/Program Files/Google/Chrome/Application/chrome.exe",
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
               shutil.which("google-chrome"), shutil.which("google-chrome-stable"), shutil.which("chromium")):
         if c and pathlib.Path(c).exists():
             return c
@@ -85,32 +86,21 @@ def compila(valori):
     return html
 
 
-def proporzione(percorso):
-    with Image.open(percorso) as im:
-        return im.height / im.width
-
-
-def tavola(chrome, tmp, immagine_url, rapporto, scritta, formato, inquadra="50% 50%"):
+def tavola(chrome, tmp, immagine_url, scritta, formato, inquadra="50% 50%"):
     import html as h
     if formato == "post":
-        # tutte le tavole di un carosello hanno la stessa testata e la cornice
-        # nello stesso punto: sfogliando cambiano solo la foto e la scritta
+        # tutte le tavole di un carosello hanno la foto, la frase e la scritta nello
+        # stesso punto: sfogliando cambiano solo la foto e la frase
         w, hh = 1080, 1350
-        quadro_w, top = 980, 250
-        # 4:5 è più alto di 16:9: si riempie il quadro e si ritaglia ai lati
-        img_h = 700
-        v = dict(tasto_px=46, spray_px=80, strati_h=110, scritta_px=36, rotazione=-1.2)
+        v = dict(img_h=940, scritta_top=985, scritta_px=62, insegna_w=440, insegna_bottom=62)
     else:
+        # nelle storie Instagram copre circa 250 px sopra e 340 sotto: li' non c'e' testo
         w, hh = 1080, 1920
-        quadro_w, top = 940, 340
-        img_h = 1000
-        v = dict(tasto_px=58, spray_px=104, strati_h=150, scritta_px=40, rotazione=0.8)
-    v.update(larghezza=w, altezza=hh, quadro_top=top, quadro_w=quadro_w, img_h=img_h,
-             scritta_top=top + img_h + 36 + 70,
-             immagine=immagine_url or "", scritta=h.escape(scritta or ""), inquadra=inquadra,
-             classe="vuoto" if immagine_url is None else "")
-    if immagine_url is None:  # fondo del reel: la scritta va in basso, il video in mezzo
-        v["scritta_top"] = 1480
+        v = dict(img_h=1130, scritta_top=1185, scritta_px=68, insegna_w=470, insegna_bottom=360)
+    v.update(larghezza=w, altezza=hh, immagine=immagine_url or "", scritta=h.escape(scritta or ""),
+             inquadra=inquadra, classe="vuoto" if immagine_url is None else "")
+    if immagine_url is None:  # fondo del reel: la scritta del gioco in alto, il video in mezzo, la frase sotto
+        v.update(scritta_top=1320, insegna_w=720)
     return fotografa(chrome, compila(v), w, hh, tmp / "t.png", tmp)
 
 
@@ -148,19 +138,17 @@ def genera(c, uscita):
         tmp = pathlib.Path(t)
         if c["tipo"] in ("carosello", "immagine"):
             for n, tv in enumerate(c["tavole"], start=1):
-                media = coda.fonte(c) / tv["media"]
-                im = tavola(chrome, tmp, f"{base}/{tv['media']}", proporzione(media), tv.get("testo"), "post",
+                im = tavola(chrome, tmp, f"{base}/{tv['media']}", tv.get("testo"), "post",
                             inquadra=tv.get("inquadra", "50% 50%"))
                 f = uscita / f"{n:02d}.jpg"
                 im.save(f, quality=90, optimize=True, progressive=False)  # JPEG semplice: l'API vuole JPEG
                 prodotti.append(f)
             prima = c["tavole"][0]
-            st = tavola(chrome, tmp, f"{base}/{prima['media']}", proporzione(coda.fonte(c) / prima["media"]),
-                        prima.get("testo"), "verticale", inquadra=prima.get("inquadra", "50% 50%"))
+            st = tavola(chrome, tmp, f"{base}/{prima['media']}", prima.get("testo"), "verticale", inquadra=prima.get("inquadra", "50% 50%"))
             st.save(uscita / "storia.jpg", quality=88)
             prodotti.append(uscita / "storia.jpg")
         else:
-            fondo = tavola(chrome, tmp, None, 0, c.get("scritta"), "verticale")
+            fondo = tavola(chrome, tmp, None, c.get("scritta"), "verticale")
             fondo_png = tmp / "fondo.png"
             fondo.save(fondo_png)
             reel = uscita / "reel.mp4"

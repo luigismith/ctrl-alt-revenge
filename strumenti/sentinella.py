@@ -192,7 +192,7 @@ def prova_sito():
     for url in (URL_SITO, URL_SITO + "en/"):
         try:
             codice, testo, _ = http("GET", url, timeout=30)
-            if codice != 200 or "Ctrl-Alt-Revenge" not in testo:
+            if codice != 200 or "CTRL+ALT REVENGE" not in testo:
                 rotti.append(f"- {url}: HTTP {codice}, ma la pagina non è la nostra")
         except Exception as e:
             rotti.append(f"- {url}: {str(e)[:200]}")

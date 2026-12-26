@@ -1,4 +1,4 @@
-# Accensione di Ctrl-Alt-Revenge
+# Accensione di CTRL+ALT REVENGE
 
 I passi che restano a Luigi, una volta sola, per accendere i social e il sito del gioco. Tutto il resto (pubblicazione, verifiche, sito, rinnovo dei token, sentinella) gira da solo su GitHub, anche con il PC spento.
 
@@ -6,7 +6,7 @@ I passi che restano a Luigi, una volta sola, per accendere i social e il sito de
 - I login, le password e i clic di consenso sono di Luigi. La sessione social prepara e verifica, ma non entra negli account.
 - Ogni token, chiave o segreto va in due posti soltanto: nei secret di GitHub, incollato da Luigi con `gh secret set`, e in Vaultwarden, nella cartella «Claude - infrastruttura». Mai in un file, in una chat o in uno screenshot: questo repository è pubblico, e lo sono anche i suoi log.
 - Si va in ordine. Alla fine di ogni passo Luigi dice «fatto» alla regia: la sessione social fa la sua verifica (colonna «Come si verifica») e solo dopo si passa al successivo.
-- Niente esce sui social finché la regia non dà il via al primo post e al primo Short.
+- Niente esce sui social senza il sì di Luigi a quel post.
 
 | # | Passo | Tempo | Come si verifica (lo fa la sessione social) |
 |---|---|---|---|
@@ -26,17 +26,16 @@ Dal telefono, nell'app Instagram:
 
 1. Dal proprio profilo: nome utente in alto → **Aggiungi account Instagram** → **Crea un nuovo account**.
    - Nome utente: il più vicino possibile al titolo (per esempio `ctrlaltrevenge` o `ctrl.alt.revenge`, quello libero).
-   - Nome visualizzato: `Ctrl-Alt-Revenge`.
+   - Nome visualizzato: `CTRL+ALT REVENGE`.
    - Password: generata da Vaultwarden e salvata lì subito.
 2. **Impostazioni → Tipo di account e strumenti → Passa a un account professionale → Creator**. Categoria: *Videogioco* (o *Creator digitale*, se non c'è). Non serve collegare una Pagina Facebook.
 3. Bio, da copiare così (onesta, senza date e senza promesse):
 
    ```
-   Platform d'azione in 2,5D · Taranto, 2087
-   Fatto in Unreal Engine 5: set di cartone, personaggi come pupazzi da stop motion
-   Progetto personale, in sviluppo
+   Un gioco d'azione ambientato a Taranto nel 2087
+   Gira nel browser. In lavorazione, si prova su invito
    ```
-   Il link del sito si mette al passo 6, quando l'indirizzo è quello definitivo.
+   Il link del profilo è `https://luigimassari.com/ctrl-alt-revenge/`, il sito del gioco.
 4. Attivare l'autenticazione a due fattori (**Centro gestione account → Password e sicurezza**) e salvare i codici di recupero in Vaultwarden.
 
 ## 2. L'app Meta e il token di Instagram
@@ -44,16 +43,16 @@ Dal telefono, nell'app Instagram:
 È un'app nuova, separata da quella di Elettrofoni: un problema su una non ferma l'altra.
 
 1. Su [developers.facebook.com/apps](https://developers.facebook.com/apps), con l'account Facebook sviluppatore di sempre: **Crea app**.
-   - Nome: `Ctrl-Alt-Revenge publisher`.
+   - Nome: `CTRL+ALT REVENGE publisher`.
    - Caso d'uso: **Gestisci messaggi e contenuti su Instagram** (in inglese *Manage messaging & content on Instagram*).
    - Portfolio aziendale: nessuno.
 2. Nell'app, **Ruoli dell'app → Ruoli → Aggiungi persone → Tester di Instagram**: il nome utente dell'account del passo 1.
    Poi, su Instagram con l'account del gioco (dal browser è più comodo: instagram.com → **Impostazioni → App e siti web → Inviti come tester**): **Accetta**.
 3. Nell'app: **Casi d'uso → Personalizza → Configurazione API con login di Instagram**.
    - Al punto «Genera token d'accesso»: **Aggiungi account**, si entra con l'account del gioco e si accettano i permessi. Devono esserci almeno `instagram_business_basic` e `instagram_business_content_publish`; `instagram_business_manage_comments` serve per la fase 2 dei commenti.
-   - **Genera token** e copiarlo subito in Vaultwarden (voce «Ctrl-Alt-Revenge – token Instagram»). Dura 60 giorni: da lì in poi lo rinnova GitHub da solo.
-4. La chiave che cifra il token nel repository: in Vaultwarden, **Generatore → password di 40 caratteri**, salvata come «Ctrl-Alt-Revenge – STATE_KEY».
-5. Nel terminale, dalla cartella `%USERPROFILE%\ctrlaltrevenge-lab\social\`, due comandi. Ognuno chiede di incollare il valore e non lo mostra:
+   - **Genera token** e copiarlo subito in Vaultwarden (voce «CTRL+ALT REVENGE – token Instagram»). Dura 60 giorni: da lì in poi lo rinnova GitHub da solo.
+4. La chiave che cifra il token nel repository: in Vaultwarden, **Generatore → password di 40 caratteri**, salvata come «CTRL+ALT REVENGE – STATE_KEY».
+5. Nel terminale, dalla cartella di questo repository, due comandi. Ognuno chiede di incollare il valore e non lo mostra:
 
    ```
    gh secret set IG_ACCESS_TOKEN
@@ -69,7 +68,7 @@ Dal telefono, nell'app Instagram:
 Dal computer, con l'account Google personale:
 
 1. [youtube.com](https://www.youtube.com) → foto profilo → **Impostazioni → Aggiungi o gestisci i tuoi canali → Crea un canale**.
-2. Nome: `Ctrl-Alt-Revenge`. Così nasce un account brand, separato dal canale personale.
+2. Nome: `CTRL+ALT REVENGE`. Così nasce un account brand, separato dal canale personale.
 3. Nella descrizione del canale, lo stesso testo della bio di Instagram.
 
 ## 4. Google Cloud e il token di YouTube
@@ -77,18 +76,18 @@ Dal computer, con l'account Google personale:
 1. Su [console.cloud.google.com](https://console.cloud.google.com): selettore dei progetti → **Nuovo progetto**, nome `ctrl-alt-revenge`.
 2. **API e servizi → Libreria → YouTube Data API v3 → Abilita**.
 3. **Google Auth Platform** (la vecchia «Schermata consenso OAuth») → **Inizia**:
-   - nome dell'app `Ctrl-Alt-Revenge publisher`, email di assistenza quella di Luigi;
+   - nome dell'app `CTRL+ALT REVENGE publisher`, email di assistenza quella di Luigi;
    - pubblico **Esterno**;
    - poi in **Pubblico → Pubblica app**, così lo stato diventa **In produzione**. Questo passo è importante: in «Test» il token muore dopo 7 giorni.
-4. **Client → Crea client → Tipo di applicazione: App desktop**, nome `pubblicatore`. Copiare l'**ID client** e il **Client secret** in Vaultwarden («Ctrl-Alt-Revenge – OAuth Google»).
-5. Nel terminale, dalla cartella `%USERPROFILE%\ctrlaltrevenge-lab\social\`:
+4. **Client → Crea client → Tipo di applicazione: App desktop**, nome `pubblicatore`. Copiare l'**ID client** e il **Client secret** in Vaultwarden («CTRL+ALT REVENGE – OAuth Google»).
+5. Nel terminale, dalla cartella di questo repository:
 
    ```
    python -I strumenti/ottieni_token_youtube.py
    ```
    - Lo script chiede l'ID client e il secret: si incollano e non si vedono.
-   - Si apre il browser: scegliere il **canale Ctrl-Alt-Revenge**, non quello personale.
-   - Google avvisa che l'app non è verificata: **Avanzate → Vai a Ctrl-Alt-Revenge publisher**. Per un'app usata da una persona sola la verifica non serve.
+   - Si apre il browser: scegliere il **canale CTRL+ALT REVENGE**, non quello personale.
+   - Google avvisa che l'app non è verificata: **Avanzate → Vai a CTRL+ALT REVENGE publisher**. Per un'app usata da una persona sola la verifica non serve.
    - Lo script controlla che il canale sia quello giusto e mette da solo i tre secret `YT_*` su GitHub. Il refresh token non serve salvarlo: se si perde, si rilancia lo script.
 
 ## 5. cron-job.org
@@ -119,8 +118,7 @@ Luigi ha detto «Sostituisci subito il vecchio» il 16/11/2026; i comandi li ha 
 1. Il vecchio repository del gioco 2D ora si chiama `ctrl-alt-revenge-2d` ed è un archivio. Il suo sito in pixel art resta acceso su `/ctrl-alt-revenge-2d/`.
 2. `ctrl-alt-revenge-nuovo` ora si chiama `ctrl-alt-revenge`.
 3. Pages è acceso (Source: GitHub Actions) e la variabile `PAGES_ATTIVE` vale `si`: il sito si aggiorna da solo a ogni push su `docs/`.
-4. Il sito risponde su `https://luigismith.github.io/ctrl-alt-revenge/` (e `/en/`). Questo indirizzo va:
-   - nella bio di Instagram (**Modifica profilo → Link**) e nella descrizione del canale YouTube;
+4. La pagina dei lavori risponde su `https://luigismith.github.io/ctrl-alt-revenge/` (e `/en/`). Nei profili social va invece il sito del gioco (passo 1). Il nome di questo repository va:
    - negli URL dei due lavori di cron-job.org (passo 5).
 
 Per qualche minuto, fra il primo e il terzo punto, il sito non risponde: va fatto in un momento senza uscite (non martedì, venerdì o domenica sera).
@@ -132,7 +130,7 @@ Serve per leggere i commenti (fase 2): in modalità Sviluppo l'API risponde con 
 1. Nell'app Meta, **Impostazioni app → Di base**:
    - URL della normativa sulla privacy: `https://luigismith.github.io/ctrl-alt-revenge/privacy.html`;
    - URL per l'eliminazione dei dati: `https://luigismith.github.io/ctrl-alt-revenge/cancellazione-dati.html`;
-   - categoria *Intrattenimento* e un'icona (la regia ne fornisce una).
+   - categoria *Intrattenimento* e un'icona: `docs/icona.svg`, esportata a 1024 × 1024.
 2. In alto, **Modalità app: Live** (Pubblica).
 
 Va fatto dopo il passo 6: se l'indirizzo della privacy smette di rispondere, Meta può bloccare l'app, e con lei le pubblicazioni.
